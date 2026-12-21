@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة الـ 1480 مشروع | MFVECTOR GROUP</title>
+  <style>
+    :root {
+      --bg: #0a0a0c; --card: #141418; --gold: #d4af37; --gold-l: #f5e29f;
+      --silver: #c0c4cc; --text: #f3f4f6; --muted: #9ca3af;
+      --b-gold: rgba(212,175,55,0.3); --b-soft: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b1b22 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 40px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,12,0.88);
+      border-bottom: 1px solid var(--b-soft);
+      padding: 12px 16px;
+    }
+    .top-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { color: var(--gold-l); text-decoration: none; font-weight: 800; letter-spacing: 1.5px; font-size: 14px; }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--b-gold); background: rgba(212,175,55,0.08);
+      color: var(--gold-l); cursor: pointer; text-decoration: none;
+    }
+    .btn:hover, .btn.active { background: var(--gold); color: var(--bg); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 0; }
+    .header { text-align: center; margin-bottom: 22px; }
+    .header h1 { font-size: clamp(22px, 5vw, 34px); color: var(--gold-l); margin-bottom: 6px; }
+    .header p { color: var(--muted); font-size: 14px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin-bottom: 20px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--b-soft); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .stat strong { display: block; color: var(--gold); font-size: 20px; }
+    .stat span { font-size: 12px; color: var(--silver); }
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .search {
+      width: 100%; padding: 11px 16px; border-radius: 12px;
+      border: 1px solid var(--b-gold); background: #101014; color: var(--text); font-size: 14px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+    }
+    .card {
+      background: linear-gradient(145deg, #19191e, #101013);
+      border: 1px solid var(--b-soft); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card.ready { border-color: var(--gold); }
+    .code {
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      letter-spacing: 0.8px; direction: ltr; display: inline-block;
+    }
+    .title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .desc { font-size: 12px; color: var(--muted); }
+    .meta {
+      margin-top: auto; padding-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 11px;
+    }
+    .badge {
+      padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--b-soft); color: var(--silver);
+    }
+    .badge.done { border-color: var(--gold); color: var(--gold-l); }
+    .card a { color: var(--gold-l); text-decoration: none; font-weight: 700; }
+    .pager {
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+      margin-top: 24px; flex-wrap: wrap;
+    }
+    .page-info { font-size: 13px; color: var(--silver); }
+    footer { text-align: center; margin-top: 32px; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a href="index.html" class="brand">MFVECTOR GROUP</a>
+      <div class="actions">
+        <a href="index.html" class="btn" id="homeBtn">الرئيسية</a>
+        <button id="langToggle" class="btn" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="header">
+      <h1 id="pageTitle">مكتبة المشاريع والابتكارات (1,480 خانة)</h1>
+      <p id="pageSub">السجل المرجعي الدائم (DEC-006) — كل خانة مخصصة ومحجوزة لإضافة المشروع فور جاهزيته</p>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search" placeholder="ابحث بالكود (مثال: IP-0001 أو DESK-015) أو اسم المشروع..." />
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <footer>MFVECTOR GROUP — OWN THE TECH</footer>
+
+  <script>
+    // هنا فقط تضيف بيانات أي مشروع عند الانتهاء من تصميمه (الكود: البيانات)
+    // مثال جاهز للاستخدام لاحقًا:
+    // "DESK-001": { ar: "اسم المشروع", en: "Project Name", descAr: "وصف مختصر", descEn: "Short desc", url: "#", status: "ready" }
+    const FILLED_PROJECTS = {};
+
+    const BANKS = [
+      { id: "IP",   prefix: "IP",   count: 1000, pad: 4, ar: "MFVECTOR IP-1000", en: "MFVECTOR IP-1000" },
+      { id: "PREV", prefix: "PREV", count: 200,  pad: 3, ar: "بنك الابتكارات السابق", en: "Previous Innovations Bank" },
+      { id: "DESK", prefix: "DESK", count: 100,  pad: 3, ar: "بنك Desktop 100", en: "Desktop 100 Bank" },
+      { id: "SEC8", prefix: "SEC8", count: 80,   pad: 3, ar: "بنك الأقسام الثمانية", en: "Eight Sections Bank" },
+      { id: "HLTH", prefix: "HLTH", count: 100,  pad: 3, ar: "إضافات MF HEALTH", en: "MF HEALTH Extensions" }
+    ];
+
+    const ALL_SLOTS = [];
+    BANKS.forEach(b => {
+      for (let i = 1; i <= b.count; i++) {
+        const code = `${b.prefix}-${String(i).padStart(b.pad, "0")}`;
+        ALL_SLOTS.push({ code, bank: b.id, bankAr: b.ar, bankEn: b.en, num: i });
+      }
+    });
+
+    const UI = {
+      ar: {
+        home: "الرئيسية", title: "مكتبة المشاريع والابتكارات (1,480 خانة)",
+        sub: "السجل المرجعي الدائم (DEC-006) — كل خانة مخصصة ومحجوزة لإضافة المشروع فور جاهزيته",
+        search: "ابحث بالكود (مثال: IP-0001 أو DESK-015) أو اسم المشروع...",
+        all: "الكل (1480)", slot: "خانة محجوزة", reserved: "قيد التجهيز", ready: "جاهز",
+        descEmpty: "جاهزة لإضافة الاسم والتفاصيل والرابط فور التصميم.",
+        open: "فتح", prev: "السابق", next: "التالي", total: "الإجمالي", page: "صفحة"
+      },
+      en: {
+        home: "Home", title: "Master Projects Library (1,480 Slots)",
+        sub: "Permanent reference registry (DEC-006) — every slot is reserved for its project once designed",
+        search: "Search by code (e.g. IP-0001 or DESK-015) or project name...",
+        all: "All (1480)", slot: "Reserved Slot", reserved: "Pending Design", ready: "Ready",
+        descEmpty: "Ready to receive project name, description, and link upon completion.",
+        open: "Open", prev: "Prev", next: "Next", total: "Total", page: "Page"
+      }
+    };
+
+    const PAGE_SIZE = 40;
+    let lang = localStorage.getItem("mfvector_lang") || "ar";
+    let activeBank = "ALL";
+    let page = 1;
+
+    function getFiltered() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return ALL_SLOTS.filter(s => {
+        if (activeBank !== "ALL" && s.bank !== activeBank) return false;
+        if (!q) return true;
+        const p = FILLED_PROJECTS[s.code];
+        const text = `${s.code} ${p ? (p.ar + " " + p.en) : ""}`.toLowerCase();
+        return text.includes(q);
+      });
+    }
+
+    function render() {
+      const t = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "ar" ? "EN" : "AR";
+      document.getElementById("homeBtn").textContent = t.home;
+      document.getElementById("pageTitle").textContent = t.title;
+      document.getElementById("pageSub").textContent = t.sub;
+      document.getElementById("searchInput").placeholder = t.search;
+      document.title = `${t.title} | MFVECTOR GROUP`;
+
+      // Stats
+      document.getElementById("stats").innerHTML =
+        `<div class="stat"><strong>1,480</strong><span>${t.total}</span></div>` +
+        BANKS.map(b => `<div class="stat"><strong>${b.count}</strong><span>${lang === "ar" ? b.ar : b.en}</span></div>`).join("");
+
+      // Filter buttons
+      const fBtns = [{ id: "ALL", label: t.all }, ...BANKS.map(b => ({ id: b.id, label: `${lang === "ar" ? b.ar : b.en} (${b.count})` }))];
+      document.getElementById("filters").innerHTML = fBtns.map(f =>
+        `<button class="btn ${activeBank === f.id ? "active" : ""}" data-bank="${f.id}">${f.label}</button>`
+      ).join("");
+      document.querySelectorAll("[data-bank]").forEach(btn => {
+        btn.onclick = () => { activeBank = btn.dataset.bank; page = 1; render(); };
+      });
+
+      // Cards
+      const list = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (page > totalPages) page = totalPages;
+      const slice = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+      document.getElementById("grid").innerHTML = slice.map(s => {
+        const p = FILLED_PROJECTS[s.code];
+        const title = p ? (lang === "ar" ? p.ar : p.en) : `${t.slot} #${s.code}`;
+        const desc = p ? (lang === "ar" ? p.descAr : p.descEn) : t.descEmpty;
+        const badge = p ? `<span class="badge done">${t.ready}</span>` : `<span class="badge">${t.reserved}</span>`;
+        const link = p && p.url ? `<a href="${p.url}">${t.open}</a>` : `<span style="color:#6b7280">${lang === "ar" ? s.bankAr : s.bankEn}</span>`;
+        return `<article class="card ${p ? "ready" : ""}">
+          <span class="code">${s.code}</span>
+          <div class="title">${title}</div>
+          <div class="desc">${desc}</div>
+          <div class="meta">${badge}${link}</div>
+        </article>`;
+      }).join("");
+
+      // Pager
+      document.getElementById("pager").innerHTML =
+        `<button class="btn" id="prevPage" ${page <= 1 ? "disabled" : ""}>${t.prev}</button>` +
+        `<span class="page-info">${t.page} ${page} / ${totalPages} (${list.length})</span>` +
+        `<button class="btn" id="nextPage" ${page >= totalPages ? "disabled" : ""}>${t.next}</button>`;
+      document.getElementById("prevPage").onclick = () => { if (page > 1) { page--; render(); window.scrollTo(0, 0); } };
+      document.getElementById("nextPage").onclick = () => { if (page < totalPages) { page++; render(); window.scrollTo(0, 0); } };
+    }
+
+    document.getElementById("searchInput").addEventListener("input", () => { page = 1; render(); });
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("mfvector_lang", lang);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
