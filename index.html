@@ -5,114 +5,496 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MFVECTOR GROUP | OWN THE TECH</title>
   <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-surface: #141418;
+      --bg-card: linear-gradient(145deg, rgba(25,25,30,0.96), rgba(12,12,15,0.98));
+      --gold: #d4af37;
+      --gold-light: #f5e29f;
+      --silver: #c0c4cc;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-soft: rgba(255, 255, 255, 0.08);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #1b1b20 0%, #0a0a0c 70%);
-      color: #e5e7eb;
+      background: radial-gradient(circle at top center, #1b1b22 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
-      padding: 24px;
+      line-height: 1.7;
     }
-    .card {
-      max-width: 680px;
-      width: 100%;
-      padding: 48px 28px 36px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(25,25,30,0.95), rgba(12,12,15,0.98));
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 10, 12, 0.85);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .lang-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
     }
     .badge {
       display: inline-block;
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 2px;
-      color: #d4af37;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      margin-bottom: 24px;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.06);
+      margin-bottom: 20px;
     }
-    h1 {
-      font-size: clamp(28px, 6vw, 48px);
+    .hero h1 {
+      font-size: clamp(30px, 7vw, 56px);
       font-weight: 800;
       letter-spacing: 2px;
-      background: linear-gradient(90deg, #d4af37, #f5e29f, #d4af37);
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .en-tagline {
-      font-size: clamp(16px, 3vw, 22px);
+      font-size: clamp(15px, 3vw, 22px);
       letter-spacing: 4px;
-      color: #c0c4cc;
+      color: var(--silver);
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
-    .ar-tagline {
-      font-size: clamp(18px, 3.5vw, 24px);
-      color: #f3f4f6;
-      margin-bottom: 30px;
-      line-height: 1.6;
+    .hero-sub {
+      font-size: clamp(16px, 3.2vw, 21px);
+      color: var(--text-main);
+      max-width: 680px;
+      margin: 0 auto 28px;
     }
-    .divider {
-      height: 1px;
-      width: 120px;
-      margin: 0 auto 24px;
-      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .status {
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 999px;
+      text-decoration: none;
       font-size: 14px;
-      color: #9ca3af;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: var(--bg-dark);
+    }
+    .btn-outline {
+      border: 1px solid var(--border-gold);
+      color: var(--silver);
+      background: transparent;
+    }
+    .btn-primary:hover, .btn-outline:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+    .section-head {
+      text-align: center;
       margin-bottom: 28px;
     }
-    .status span {
-      color: #d4af37;
-      font-weight: 600;
+    .section-head h2 {
+      font-size: clamp(22px, 4.5vw, 32px);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* About Box */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+    .about-card p {
+      color: #d1d5db;
+      font-size: 15px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 17px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 44px;
+      border-top: 1px solid var(--border-soft);
+      background: rgba(10, 10, 12, 0.9);
+      padding: 28px 20px 32px;
+      text-align: center;
     }
     .legal-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 18px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px 20px;
+      margin-bottom: 16px;
     }
     .legal-links a {
-      color: #c0c4cc;
+      color: var(--silver);
       text-decoration: none;
       font-size: 13px;
       transition: color 0.2s ease;
     }
-    .legal-links a:hover {
-      color: #d4af37;
-    }
-    footer {
-      margin-top: 22px;
+    .legal-links a:hover { color: var(--gold); }
+    .copyright {
       font-size: 12px;
       color: #6b7280;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge">DIGITAL HEADQUARTERS</div>
-    <h1>MFVECTOR GROUP</h1>
-    <div class="en-tagline">OWN THE TECH</div>
-    <p class="ar-tagline">امتلك التكنولوجيا .. اصنع المستقبل</p>
-    <div class="divider"></div>
-    <p class="status">المقر الرقمي الرسمي قيد التأسيس — <span>النسخة الأولى</span></p>
-    <nav class="legal-links" aria-label="الروابط القانونية">
-      <a href="privacy.html">سياسة الخصوصية</a>
-      <a href="terms.html">الشروط والأحكام</a>
-      <a href="refund.html">سياسة الاسترجاع</a>
-      <a href="contact.html">اتصل بنا</a>
-    </nav>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">MFVECTOR GROUP</a>
+      <div class="nav-actions">
+        <ul class="nav-links">
+          <li><a href="#about" data-i18n="nav_about">عن المؤسسة</a></li>
+          <li><a href="#divisions" data-i18n="nav_divisions">مجالات العمل</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">المشاريع</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">اتصل بنا</a></li>
+        </ul>
+        <button id="langToggle" class="lang-btn" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge" data-i18n="hero_badge">DIGITAL HEADQUARTERS</div>
+      <h1>MFVECTOR GROUP</h1>
+      <div class="en-tagline">OWN THE TECH</div>
+      <p class="hero-sub" data-i18n="hero_sub">امتلك التكنولوجيا .. اصنع المستقبل — منظومة رقمية متكاملة لبناء البرمجيات، التطبيقات، الحلول البصرية، والمنتجات الرقمية.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary" data-i18n="btn_projects">استعرض المشاريع</a>
+        <a href="#divisions" class="btn-outline" data-i18n="btn_divisions">مجالات العمل</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-head">
+        <h2 data-i18n="about_title">عن المؤسسة</h2>
+      </div>
+      <div class="about-card">
+        <p data-i18n="about_text">تأسست <strong>MFVECTOR GROUP</strong> لتكون المقر الرقمي الموحّد لابتكار وتطوير الأدوات البرمجية، تطبيقات الهواتف والويب، الألعاب التفاعلية، وأعمال التصميم والرندر ثلاثي الأبعاد، مع التركيز على الجودة العالية وتجربة المستخدم الاحترافية للسوق المصري والعربي والعالمي.</p>
+      </div>
+    </section>
+
+    <!-- Divisions -->
+    <section id="divisions">
+      <div class="section-head">
+        <h2 data-i18n="div_title">مجالات العمل</h2>
+        <p data-i18n="div_sub">أربعة قطاعات رئيسية تعمل بتكامل لتقديم حلول رقمية عملية وموثوقة</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag" data-i18n="div1_tag">قطاع 01</span>
+          <h3 data-i18n="div1_title">تطوير البرمجيات والأدوات</h3>
+          <p data-i18n="div1_desc">بناء تطبيقات ويب، إضافات متصفح، وأدوات إنتاجية وإدارية سريعة تعمل بكفاءة عالية.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag" data-i18n="div2_tag">قطاع 02</span>
+          <h3 data-i18n="div2_title">التطبيقات والألعاب</h3>
+          <p data-i18n="div2_desc">تصميم تطبيقات أندرويد وتطبيقات ويب تقدمية (PWA) وألعاب ألغاز عربية وتفاعلية.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag" data-i18n="div3_tag">قطاع 03</span>
+          <h3 data-i18n="div3_title">التصميم والـ 3D والرندر</h3>
+          <p data-i18n="div3_desc">إنتاج هويات بصرية، مشاهد ثلاثية الأبعاد، ومحتوى أنيميشن احترافي بمعايير عصرية.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag" data-i18n="div4_tag">قطاع 04</span>
+          <h3 data-i18n="div4_title">المتاجر والمنتجات الرقمية</h3>
+          <p data-i18n="div4_desc">إنشاء متاجر إلكترونية ومنصات بيع لمنتجاتنا الرقمية والأدوات التقنية جاهزة للاستخدام.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <h2 data-i18n="proj_title">أبرز المشاريع</h2>
+        <p data-i18n="proj_sub">نماذج مختارة من المشاريع البرمجية والرقمية الجاري تطويرها وإطلاقها</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag" data-i18n="status_dev">قيد التطوير</span>
+          <h3 data-i18n="p1_title">كلمات بلس (Kalimat Plus)</h3>
+          <p data-i18n="p1_desc">لعبة ألغاز كلمات عربية تفاعلية للأندرويد تضم 1000 مرحلة متدرجة الصعوبة مع نظام تلميحات ذكي.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag" data-i18n="status_proto">نموذج أولي</span>
+          <h3 data-i18n="p2_title">المُحيط (Al-Muheet)</h3>
+          <p data-i18n="p2_desc">مركز إنتاجية متكامل للمتصفح وسطح المكتب يجمع الحافظة الذكية، الترجمة، التقاط الشاشة مع OCR، والمزيد.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag" data-i18n="status_dev">قيد التطوير</span>
+          <h3 data-i18n="p3_title">MF Manager</h3>
+          <p data-i18n="p3_desc">تطبيق متكامل لإدارة المخزون والمستلزمات والمشتريات مع أدوات تصدير مستندات وتقارير منظمة.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag" data-i18n="status_proto">نموذج أولي</span>
+          <h3 data-i18n="p4_title">LivoCash</h3>
+          <p data-i18n="p4_desc">تطبيق ويب تقدمي (PWA) ثنائي اللغة لإدارة المحافظ والتحويلات عبر أكواد USSD ورموز QR.</p>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer>© 2026 MFVECTOR GROUP. جميع الحقوق محفوظة.</footer>
+
+  <footer>
+    <nav class="legal-links" aria-label="Legal Links">
+      <a href="privacy.html" data-i18n="foot_privacy">سياسة الخصوصية</a>
+      <a href="terms.html" data-i18n="foot_terms">الشروط والأحكام</a>
+      <a href="refund.html" data-i18n="foot_refund">سياسة الاسترجاع</a>
+      <a href="contact.html" data-i18n="foot_contact">اتصل بنا</a>
+    </nav>
+    <p class="copyright" data-i18n="foot_copy">© 2026 MFVECTOR GROUP. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      ar: {
+        nav_about: "عن المؤسسة",
+        nav_divisions: "مجالات العمل",
+        nav_projects: "المشاريع",
+        nav_contact: "اتصل بنا",
+        hero_badge: "المقر الرقمي الرسمي",
+        hero_sub: "امتلك التكنولوجيا .. اصنع المستقبل — منظومة رقمية متكاملة لبناء البرمجيات، التطبيقات، الحلول البصرية، والمنتجات الرقمية.",
+        btn_projects: "استعرض المشاريع",
+        btn_divisions: "مجالات العمل",
+        about_title: "عن المؤسسة",
+        about_text: "تأسست <strong>MFVECTOR GROUP</strong> لتكون المقر الرقمي الموحّد لابتكار وتطوير الأدوات البرمجية، تطبيقات الهواتف والويب، الألعاب التفاعلية، وأعمال التصميم والرندر ثلاثي الأبعاد، مع التركيز على الجودة العالية وتجربة المستخدم الاحترافية للسوق المصري والعربي والعالمي.",
+        div_title: "مجالات العمل",
+        div_sub: "أربعة قطاعات رئيسية تعمل بتكامل لتقديم حلول رقمية عملية وموثوقة",
+        div1_tag: "قطاع 01",
+        div1_title: "تطوير البرمجيات والأدوات",
+        div1_desc: "بناء تطبيقات ويب، إضافات متصفح، وأدوات إنتاجية وإدارية سريعة تعمل بكفاءة عالية.",
+        div2_tag: "قطاع 02",
+        div2_title: "التطبيقات والألعاب",
+        div2_desc: "تصميم تطبيقات أندرويد وتطبيقات ويب تقدمية (PWA) وألعاب ألغاز عربية وتفاعلية.",
+        div3_tag: "قطاع 03",
+        div3_title: "التصميم والـ 3D والرندر",
+        div3_desc: "إنتاج هويات بصرية، مشاهد ثلاثية الأبعاد، ومحتوى أنيميشن احترافي بمعايير عصرية.",
+        div4_tag: "قطاع 04",
+        div4_title: "المتاجر والمنتجات الرقمية",
+        div4_desc: "إنشاء متاجر إلكترونية ومنصات بيع لمنتجاتنا الرقمية والأدوات التقنية جاهزة للاستخدام.",
+        proj_title: "أبرز المشاريع",
+        proj_sub: "نماذج مختارة من المشاريع البرمجية والرقمية الجاري تطويرها وإطلاقها",
+        status_dev: "قيد التطوير",
+        status_proto: "نموذج أولي",
+        p1_title: "كلمات بلس (Kalimat Plus)",
+        p1_desc: "لعبة ألغاز كلمات عربية تفاعلية للأندرويد تضم 1000 مرحلة متدرجة الصعوبة مع نظام تلميحات ذكي.",
+        p2_title: "المُحيط (Al-Muheet)",
+        p2_desc: "مركز إنتاجية متكامل للمتصفح وسطح المكتب يجمع الحافظة الذكية، الترجمة، التقاط الشاشة مع OCR، والمزيد.",
+        p3_title: "MF Manager",
+        p3_desc: "تطبيق متكامل لإدارة المخزون والمستلزمات والمشتريات مع أدوات تصدير مستندات وتقارير منظمة.",
+        p4_title: "LivoCash",
+        p4_desc: "تطبيق ويب تقدمي (PWA) ثنائي اللغة لإدارة المحافظ والتحويلات عبر أكواد USSD ورموز QR.",
+        foot_privacy: "سياسة الخصوصية",
+        foot_terms: "الشروط والأحكام",
+        foot_refund: "سياسة الاسترجاع",
+        foot_contact: "اتصل بنا",
+        foot_copy: "© 2026 MFVECTOR GROUP. جميع الحقوق محفوظة."
+      },
+      en: {
+        nav_about: "About",
+        nav_divisions: "Divisions",
+        nav_projects: "Projects",
+        nav_contact: "Contact",
+        hero_badge: "DIGITAL HEADQUARTERS",
+        hero_sub: "Own the Tech. Shape the Future — A unified digital ecosystem for building software, apps, 3D visuals, and digital products.",
+        btn_projects: "Explore Projects",
+        btn_divisions: "Our Divisions",
+        about_title: "About MFVECTOR GROUP",
+        about_text: "<strong>MFVECTOR GROUP</strong> is a unified digital headquarters dedicated to creating software utilities, mobile and web apps, interactive games, and 3D design & rendering projects—built with precision and usability for Egypt, the Arab region, and global markets.",
+        div_title: "Core Divisions",
+        div_sub: "Four integrated pillars delivering practical, reliable digital solutions",
+        div1_tag: "DIV 01",
+        div1_title: "Software & Utilities",
+        div1_desc: "Building fast web applications, browser extensions, and productivity & management tools.",
+        div2_tag: "DIV 02",
+        div2_title: "Apps & Games",
+        div2_desc: "Crafting Android apps, Progressive Web Apps (PWAs), and engaging Arabic puzzle games.",
+        div3_tag: "DIV 03",
+        div3_title: "3D Design & Rendering",
+        div3_desc: "Producing brand identities, 3D scenes, and modern animated visual storytelling.",
+        div4_tag: "DIV 04",
+        div4_title: "Digital Stores & Products",
+        div4_desc: "Launching e-commerce storefronts for ready-to-use digital tools and creative assets.",
+        proj_title: "Featured Projects",
+        proj_sub: "Selected software and digital products currently in active development",
+        status_dev: "In Development",
+        status_proto: "Prototype",
+        p1_title: "Kalimat Plus",
+        p1_desc: "An Arabic word-puzzle Android game featuring 1,000 progressive levels and a smart hint system.",
+        p2_title: "Al-Muheet",
+        p2_desc: "An all-in-one browser and desktop productivity hub with smart clipboard, translation, and OCR capture.",
+        p3_title: "MF Manager",
+        p3_desc: "An inventory, laboratory supplies, and procurement app with structured document export tools.",
+        p4_title: "LivoCash",
+        p4_desc: "A bilingual financial wallet and transfer PWA supporting USSD carrier codes and QR payments.",
+        foot_privacy: "Privacy Policy",
+        foot_terms: "Terms & Conditions",
+        foot_refund: "Refund Policy",
+        foot_contact: "Contact Us",
+        foot_copy: "© 2026 MFVECTOR GROUP. All rights reserved."
+      }
+    };
+
+    const toggleBtn = document.getElementById("langToggle");
+    let currentLang = localStorage.getItem("mfvector_lang") || "ar";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("mfvector_lang", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      toggleBtn.textContent = lang === "ar" ? "EN" : "AR";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      applyLang(currentLang === "ar" ? "en" : "ar");
+    });
+
+    applyLang(currentLang);
+  </script>
 </body>
 </html>
