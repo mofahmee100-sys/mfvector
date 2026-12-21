@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFVECTOR GROUP — Project Details</title>
+  <style>
+    :root {
+      --bg: #0a0a0c; --surface: #141418;
+      --gold: #d4af37; --gold-light: #f5e29f; --silver: #c0c4cc;
+      --text: #f3f4f6; --muted: #9ca3af;
+      --b-gold: rgba(212,175,55,0.32); --b-soft: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, rgba(212,175,55,0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65; padding-bottom: 48px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,10,12,0.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--b-soft);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { color: var(--gold); font-weight: 800; letter-spacing: 1px; text-decoration: none; font-size: 0.98rem; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--b-gold); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.84rem; text-decoration: none; cursor: pointer;
+    }
+    .pill-btn:hover { background: rgba(212,175,55,0.14); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 18px 0; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--gold-light); text-decoration: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--b-soft); border-radius: 18px; padding: 24px; }
+    .panel-gold { border-color: var(--b-gold); }
+    .code-badge {
+      display: inline-block; background: rgba(212,175,55,0.12); border: 1px solid var(--b-gold);
+      color: var(--gold-light); padding: 3px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); color: #fff; margin-bottom: 10px; line-height: 1.25; }
+    .subtitle { color: var(--silver); font-size: 1rem; margin-bottom: 20px; }
+    .preview-box {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 14px;
+      border: 1px dashed var(--b-gold);
+      background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(20,20,24,0.95));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; margin-bottom: 14px;
+    }
+    .preview-title { color: var(--gold); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+    .preview-note { color: var(--muted); font-size: 0.88rem; }
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .thumb {
+      aspect-ratio: 16 / 10; border-radius: 10px; border: 1px solid var(--b-soft);
+      background: rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem;
+    }
+    .price-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--b-soft);
+    }
+    .price-label { color: var(--muted); font-size: 0.9rem; }
+    .price-val { color: var(--gold); font-size: 1.6rem; font-weight: 800; }
+    .price-sub { color: var(--silver); font-size: 0.82rem; display: block; margin-top: 2px; }
+    .btn-block {
+      display: block; width: 100%; text-align: center; padding: 13px 18px; border-radius: 12px;
+      font-weight: 700; font-size: 0.96rem; text-decoration: none; border: none; margin-bottom: 10px;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #b88c1e); color: #0a0a0c; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--b-gold); }
+    .btn-disabled { opacity: 0.65; pointer-events: none; }
+    .meta-list { margin-top: 18px; list-style: none; border-top: 1px solid var(--b-soft); padding-top: 14px; }
+    .meta-list li {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 7px 0; font-size: 0.88rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .meta-list span:first-child { color: var(--muted); }
+    .meta-list span:last-child { color: var(--text); font-weight: 600; }
+    .pager {
+      margin-top: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">MFVECTOR GROUP</a>
+      <div class="nav-actions">
+        <a href="projects.html" class="pill-btn" id="backProjects">المشاريع</a>
+        <a href="index.html" class="pill-btn" id="backHome">الرئيسية</a>
+        <button class="pill-btn" id="langToggle" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html" id="bcHome">الرئيسية</a> /
+      <a href="projects.html" id="bcLib">مكتبة المشاريع</a> /
+      <span id="bcCurrent">DESK-002</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <span class="code-badge" id="pCode">DESK-002</span>
+        <h1 id="pTitle"></h1>
+        <p class="subtitle" id="pSubtitle"></p>
+
+        <div class="preview-box">
+          <div class="preview-title" id="previewTitle"></div>
+          <div class="preview-note" id="previewNote"></div>
+        </div>
+
+        <div class="thumbs">
+          <div class="thumb" id="thumb1"></div>
+          <div class="thumb" id="thumb2"></div>
+          <div class="thumb" id="thumb3"></div>
+        </div>
+      </div>
+
+      <aside class="panel panel-gold">
+        <div class="price-row">
+          <div>
+            <span class="price-label" id="priceLabel"></span>
+            <span class="price-sub" id="billingText"></span>
+          </div>
+          <div class="price-val" id="priceValue"></div>
+        </div>
+        <a href="javascript:void(0)" class="btn-block btn-gold btn-disabled" id="buyBtn"></a>
+        <a href="javascript:void(0)" class="btn-block btn-outline btn-disabled" id="downloadBtn"></a>
+        <a href="contact.html" class="btn-block btn-outline" id="contactBtn"></a>
+        <ul class="meta-list" id="metaList"></ul>
+      </aside>
+    </div>
+
+    <div class="pager">
+      <a href="#" class="pill-btn" id="prevLink"></a>
+      <a href="#" class="pill-btn" id="nextLink"></a>
+    </div>
+
+    <footer>MFVECTOR GROUP — OWN THE TECH</footer>
+  </main>
+
+  <script>
+    const PROJECTS = {
+      "DESK-001": { ar: "MF NEXUS OS", en: "MF NEXUS OS", descAr: "بيئة تشغيل موحدة تجمع التطبيقات والملفات والأجهزة والخدمات والمستخدمين.", descEn: "Unified operating environment combining apps, files, devices, services, and users." },
+      "DESK-002": { ar: "MF DESKTOP UNIVERSE", en: "MF DESKTOP UNIVERSE", descAr: "سطح مكتب قابل للتخصيص ومساحات عمل وشاشات افتراضية.", descEn: "Customizable desktop with workspaces and virtual screens." },
+      "DESK-003": { ar: "MF COMMAND CENTER", en: "MF COMMAND CENTER", descAr: "مركز تحكم بالكمبيوتر والعمليات والأجهزة والاتصال والتخزين والطاقة.", descEn: "Control center for computer, processes, devices, connectivity, storage, and power." },
+      "DESK-004": { ar: "MF MULTIWORK", en: "MF MULTIWORK", descAr: "عدة بيئات عمل مستقلة على جهاز واحد.", descEn: "Multiple independent work environments on a single device." },
+      "DESK-005": { ar: "MF APP UNIVERSE", en: "MF APP UNIVERSE", descAr: "مكتبة موحدة لإدارة وتشغيل التطبيقات.", descEn: "Unified library for managing and launching applications." },
+      "DESK-006": { ar: "MF WINDOW MATRIX", en: "MF WINDOW MATRIX", descAr: "إدارة النوافذ والشاشات وحفظ التخطيطات والجلسات.", descEn: "Window and screen management with saved layouts and sessions." },
+      "DESK-007": { ar: "MF UNIVERSAL SEARCH", en: "MF UNIVERSAL SEARCH", descAr: "بحث شامل دلالي داخل الكمبيوتر.", descEn: "Comprehensive semantic search across the computer." },
+      "DESK-008": { ar: "MF QUICK ACTIONS", en: "MF QUICK ACTIONS", descAr: "إجراءات وأوامر مختصرة قابلة للبرمجة.", descEn: "Programmable quick actions and shortcuts." },
+      "DESK-009": { ar: "MF SESSION MASTER", en: "MF SESSION MASTER", descAr: "حفظ واستعادة جلسات العمل وحالتها.", descEn: "Save and restore work sessions and their states." },
+      "DESK-010": { ar: "MF UNIVERSAL INTERFACE", en: "MF UNIVERSAL INTERFACE", descAr: "تفاعل موحد بالماوس ولوحة المفاتيح والصوت واللمس.", descEn: "Unified interaction via mouse, keyboard, voice, and touch." },
+      "DESK-011": { ar: "MF KNOWLEDGE UNIVERSE", en: "MF KNOWLEDGE UNIVERSE", descAr: "قاعدة معرفة مترابطة.", descEn: "Interconnected knowledge base." },
+      "DESK-012": { ar: "MF MEMORY DESKTOP", en: "MF MEMORY DESKTOP", descAr: "ذاكرة مستمرة اختيارية لنشاط المستخدم وسياق العمل.", descEn: "Optional persistent memory for user activity and work context." },
+      "DESK-013": { ar: "MF CONTEXT ENGINE", en: "MF CONTEXT ENGINE", descAr: "فهم سياق المستخدم والملفات والمهام.", descEn: "Understanding user context, files, and tasks." },
+      "DESK-014": { ar: "MF IDEA FACTORY", en: "MF IDEA FACTORY", descAr: "تحويل الأفكار إلى مشروعات وخطط.", descEn: "Transforming ideas into projects and plans." },
+      "DESK-015": { ar: "MF DECISION ENGINE", en: "MF DECISION ENGINE", descAr: "تحليل البدائل والمخاطر والتكاليف والسيناريوهات.", descEn: "Analyzing alternatives, risks, costs, and scenarios." },
+      "DESK-016": { ar: "MF DOCUMENT INTELLIGENCE", en: "MF DOCUMENT INTELLIGENCE", descAr: "فهم المستندات واستخراج وتلخيص وتصنيف ومقارنة المحتوى.", descEn: "Document understanding, extraction, summarization, classification, and comparison." },
+      "DESK-017": { ar: "MF PERSONAL KNOWLEDGE MAP", en: "MF PERSONAL KNOWLEDGE MAP", descAr: "خريطة بصرية للمعرفة والعلاقات.", descEn: "Visual map of knowledge and relationships." },
+      "DESK-018": { ar: "MF LEARNING MEMORY", en: "MF LEARNING MEMORY", descAr: "سجل تعليمي ومتابعة التقدم والمراجعة.", descEn: "Learning log with progress tracking and review." },
+      "DESK-019": { ar: "MF DIGITAL HISTORY", en: "MF DIGITAL HISTORY", descAr: "أرشيف زمني للأنشطة والملفات والتغييرات.", descEn: "Chronological archive of activities, files, and changes." },
+      "DESK-020": { ar: "MF OMNI SEARCH", en: "MF OMNI SEARCH", descAr: "بحث موحد في مصادر محلية ومتصلة بإذن المستخدم.", descEn: "Unified search across local and connected sources with user permission." },
+      "DESK-021": { ar: "MF FILEVERSE", en: "MF FILEVERSE", descAr: "إدارة ذكية للملفات وعلاقاتها والتكرار.", descEn: "Smart management of files, relationships, and duplicates." },
+      "DESK-022": { ar: "MF STORAGE UNIVERSE", en: "MF STORAGE UNIVERSE", descAr: "إدارة NVMe وSSD وHDD وUSB والتخزين الشبكي والخارجي.", descEn: "Managing NVMe, SSD, HDD, USB, network, and external storage." },
+      "DESK-023": { ar: "MF DATA FLOW", en: "MF DATA FLOW", descAr: "تنظيم تدفق البيانات بين البرامج والأجهزة.", descEn: "Organizing data flow between software and devices." },
+      "DESK-024": { ar: "MF FILE RECOVERY X", en: "MF FILE RECOVERY X", descAr: "استعادة الملفات والإصدارات والبيانات.", descEn: "File, version, and data recovery." },
+      "DESK-025": { ar: "MF SMART ARCHIVE", en: "MF SMART ARCHIVE", descAr: "أرشيف ذكي وفهرسة وقواعد احتفاظ وصلاحيات.", descEn: "Smart archive with indexing, retention rules, and permissions." },
+      "DESK-026": { ar: "MF DATA CLEANER", en: "MF DATA CLEANER", descAr: "اكتشاف المكرر وغير الضروري وتنظيفه بعد تأكيد.", descEn: "Detecting duplicates and unnecessary files with confirmation before cleanup." },
+      "DESK-027": { ar: "MF UNIVERSAL FORMAT", en: "MF UNIVERSAL FORMAT", descAr: "تحويل وإدارة صيغ الملفات.", descEn: "Converting and managing file formats." },
+      "DESK-028": { ar: "MF FILE RELATIONSHIP", en: "MF FILE RELATIONSHIP", descAr: "اكتشاف وربط علاقات الملفات بالمشروعات والمصادر.", descEn: "Discovering and linking file relationships to projects and sources." },
+      "DESK-029": { ar: "MF STORAGE INTELLIGENCE", en: "MF STORAGE INTELLIGENCE", descAr: "تحليل التخزين والتنبؤ بالاحتياجات.", descEn: "Storage analysis and capacity forecasting." },
+      "DESK-030": { ar: "MF PRIVATE CLOUD DESKTOP", en: "MF PRIVATE CLOUD DESKTOP", descAr: "سحابة خاصة ومزامنة بين الأجهزة.", descEn: "Private cloud and cross-device synchronization." },
+      "DESK-031": { ar: "MF AUTOPILOT", en: "MF AUTOPILOT", descAr: "أتمتة أعمال الكمبيوتر اليومية.", descEn: "Automation of daily computer tasks." },
+      "DESK-032": { ar: "MF WORKFLOW STUDIO", en: "MF WORKFLOW STUDIO", descAr: "تصميم مسارات عمل مرئية دون برمجة.", descEn: "No-code visual workflow designer." },
+      "DESK-033": { ar: "MF TASK INTELLIGENCE", en: "MF TASK INTELLIGENCE", descAr: "إدارة مهام حسب الأولوية والسياق.", descEn: "Priority and context-aware task management." },
+      "DESK-034": { ar: "MF ACTION RECORDER", en: "MF ACTION RECORDER", descAr: "تسجيل إجراءات المستخدم وإعادة تشغيلها مع شروط.", descEn: "Recording and replaying user actions with conditions." },
+      "DESK-035": { ar: "MF EVENT ENGINE", en: "MF EVENT ENGINE", descAr: "تشغيل إجراءات بناءً على أحداث الكمبيوتر.", descEn: "Triggering actions based on computer events." },
+      "DESK-036": { ar: "MF SMART SCHEDULER", en: "MF SMART SCHEDULER", descAr: "جدولة الأعمال وفق الوقت والموارد.", descEn: "Scheduling tasks according to time and resources." },
+      "DESK-037": { ar: "MF PROCESS BUILDER", en: "MF PROCESS BUILDER", descAr: "بناء عمليات تشغيل للأفراد والشركات.", descEn: "Building operational processes for individuals and businesses." },
+      "DESK-038": { ar: "MF REMOTE CONTROL HUB", en: "MF REMOTE CONTROL HUB", descAr: "إدارة أجهزة الكمبيوتر عن بعد بأمان وصلاحيات.", descEn: "Secure, permission-based remote computer management." },
+      "DESK-039": { ar: "MF DEVICE SYNC", en: "MF DEVICE SYNC", descAr: "مزامنة بيئات العمل والإعدادات والملفات.", descEn: "Synchronizing workspaces, settings, and files." },
+      "DESK-040": { ar: "MF AUTONOMOUS WORKER", en: "MF AUTONOMOUS WORKER", descAr: "وكلاء رقميون ينفذون مهامًا بصلاحيات وموافقة للعمليات الحساسة.", descEn: "Digital agents executing tasks with permissions and approval for sensitive operations." },
+      "DESK-041": { ar: "MF CREATOR HUB", en: "MF CREATOR HUB", descAr: "استوديو شامل للإنتاج الإبداعي.", descEn: "All-in-one studio for creative production." },
+      "DESK-042": { ar: "MF DESIGN MATRIX", en: "MF DESIGN MATRIX", descAr: "منصة تصميم متعددة الاستخدامات.", descEn: "Versatile multi-purpose design platform." },
+      "DESK-043": { ar: "MF 3D UNIVERSE", en: "MF 3D UNIVERSE", descAr: "بيئة عمل ثلاثية الأبعاد.", descEn: "3D working environment." },
+      "DESK-044": { ar: "MF MOTION LAB", en: "MF MOTION LAB", descAr: "الرسوم المتحركة والمؤثرات.", descEn: "Animation and visual effects lab." },
+      "DESK-045": { ar: "MF VIDEO FACTORY", en: "MF VIDEO FACTORY", descAr: "إنتاج وتحرير الفيديو.", descEn: "Video production and editing." },
+      "DESK-046": { ar: "MF AUDIO UNIVERSE", en: "MF AUDIO UNIVERSE", descAr: "استوديو صوت رقمي.", descEn: "Digital audio studio." },
+      "DESK-047": { ar: "MF IMAGE INTELLIGENCE", en: "MF IMAGE INTELLIGENCE", descAr: "فهم الصور وتنظيمها وتحسينها.", descEn: "Image understanding, organization, and enhancement." },
+      "DESK-048": { ar: "MF STORY WORLD", en: "MF STORY WORLD", descAr: "إدارة القصص والشخصيات والأحداث والسيناريوهات.", descEn: "Managing stories, characters, events, and scripts." },
+      "DESK-049": { ar: "MF PRESENTATION X", en: "MF PRESENTATION X", descAr: "عروض تقديمية تفاعلية.", descEn: "Interactive presentations." },
+      "DESK-050": { ar: "MF ASSET STUDIO", en: "MF ASSET STUDIO", descAr: "إدارة الأصول الإبداعية والتراخيص والإصدارات.", descEn: "Managing creative assets, licenses, and versions." },
+      "DESK-051": { ar: "MF APP FORGE", en: "MF APP FORGE", descAr: "إنشاء تطبيقات وبرامج الكمبيوتر والهواتف.", descEn: "Building desktop and mobile applications." },
+      "DESK-052": { ar: "MF CODE UNIVERSE", en: "MF CODE UNIVERSE", descAr: "بيئة تطوير متعددة اللغات.", descEn: "Multi-language development environment." },
+      "DESK-053": { ar: "MF API CONNECT", en: "MF API CONNECT", descAr: "إنشاء وإدارة وربط واجهات API.", descEn: "Creating, managing, and connecting APIs." },
+      "DESK-054": { ar: "MF DATABASE UNIVERSE", en: "MF DATABASE UNIVERSE", descAr: "إدارة قواعد البيانات.", descEn: "Database management." },
+      "DESK-055": { ar: "MF SYSTEM BUILDER", en: "MF SYSTEM BUILDER", descAr: "بناء أنظمة إدارية وبرامج داخلية.", descEn: "Building administrative systems and internal software." },
+      "DESK-056": { ar: "MF TEST MATRIX", en: "MF TEST MATRIX", descAr: "اختبار البرامج والأداء والتوافق.", descEn: "Software, performance, and compatibility testing." },
+      "DESK-057": { ar: "MF ENGINEERING LAB", en: "MF ENGINEERING LAB", descAr: "إدارة مشروعات هندسية وملفات CAD ونماذج ومستندات.", descEn: "Managing engineering projects, CAD files, models, and documents." },
+      "DESK-058": { ar: "MF SIMULATION X", en: "MF SIMULATION X", descAr: "إدارة وتشغيل مشروعات المحاكاة.", descEn: "Managing and running simulation projects." },
+      "DESK-059": { ar: "MF HARDWARE LAB", en: "MF HARDWARE LAB", descAr: "فحص وتحليل مكونات الكمبيوتر والتوافق.", descEn: "Inspecting and analyzing PC hardware and compatibility." },
+      "DESK-060": { ar: "MF TECH INVENTOR", en: "MF TECH INVENTOR", descAr: "تطوير واختبار وتوثيق الابتكارات التقنية.", descEn: "Developing, testing, and documenting technical innovations." },
+      "DESK-061": { ar: "MF BUSINESS OS", en: "MF BUSINESS OS", descAr: "نظام مركزي لإدارة المؤسسة.", descEn: "Central enterprise management system." },
+      "DESK-062": { ar: "MF FINANCE PRO", en: "MF FINANCE PRO", descAr: "الإدارة المالية والمحاسبية.", descEn: "Financial and accounting management." },
+      "DESK-063": { ar: "MF INVENTORY X", en: "MF INVENTORY X", descAr: "إدارة المخازن والمخزون.", descEn: "Warehouse and inventory management." },
+      "DESK-064": { ar: "MF SALES UNIVERSE", en: "MF SALES UNIVERSE", descAr: "إدارة المبيعات والعملاء والطلبات.", descEn: "Sales, customer, and order management." },
+      "DESK-065": { ar: "MF HUMAN CAPITAL", en: "MF HUMAN CAPITAL", descAr: "إدارة الموارد البشرية.", descEn: "Human resources management." },
+      "DESK-066": { ar: "MF CUSTOMER UNIVERSE", en: "MF CUSTOMER UNIVERSE", descAr: "إدارة علاقات العملاء.", descEn: "Customer relationship management (CRM)." },
+      "DESK-067": { ar: "MF PROCUREMENT X", en: "MF PROCUREMENT X", descAr: "إدارة المشتريات والموردين.", descEn: "Procurement and supplier management." },
+      "DESK-068": { ar: "MF BUSINESS ANALYST", en: "MF BUSINESS ANALYST", descAr: "تحليل أداء المؤسسات.", descEn: "Enterprise performance analytics." },
+      "DESK-069": { ar: "MF CONTRACT MANAGER", en: "MF CONTRACT MANAGER", descAr: "إدارة العقود والاتفاقيات.", descEn: "Contracts and agreements management." },
+      "DESK-070": { ar: "MF BRANCH NETWORK", en: "MF BRANCH NETWORK", descAr: "إدارة الشركات متعددة الفروع.", descEn: "Multi-branch company management." },
+      "DESK-071": { ar: "MF LEARNING OS", en: "MF LEARNING OS", descAr: "بيئة تعلم متكاملة.", descEn: "Integrated learning environment." },
+      "DESK-072": { ar: "MF LANGUAGE STUDIO", en: "MF LANGUAGE STUDIO", descAr: "تعلم اللغات والترجمة والمحادثة.", descEn: "Language learning, translation, and conversation." },
+      "DESK-073": { ar: "MF RESEARCH LAB", en: "MF RESEARCH LAB", descAr: "إدارة البحث العلمي والمراجع والتجارب.", descEn: "Managing scientific research, references, and experiments." },
+      "DESK-074": { ar: "MF SCIENCE SIMULATOR", en: "MF SCIENCE SIMULATOR", descAr: "محاكاة التجارب والظواهر العلمية.", descEn: "Simulating scientific experiments and phenomena." },
+      "DESK-075": { ar: "MF STUDY MATRIX", en: "MF STUDY MATRIX", descAr: "تنظيم الدراسة والمذاكرة.", descEn: "Study and revision organization." },
+      "DESK-076": { ar: "MF DIGITAL LIBRARY", en: "MF DIGITAL LIBRARY", descAr: "مكتبة رقمية شاملة.", descEn: "Comprehensive digital library." },
+      "DESK-077": { ar: "MF SKILL BUILDER", en: "MF SKILL BUILDER", descAr: "تطوير المهارات الشخصية والمهنية.", descEn: "Personal and professional skill development." },
+      "DESK-078": { ar: "MF EXAM FACTORY", en: "MF EXAM FACTORY", descAr: "إنشاء وإدارة الاختبارات.", descEn: "Creating and managing exams." },
+      "DESK-079": { ar: "MF KNOWLEDGE LAB", en: "MF KNOWLEDGE LAB", descAr: "تجميع المعرفة وتجربة الأفكار.", descEn: "Gathering knowledge and testing ideas." },
+      "DESK-080": { ar: "MF CAREER BUILDER", en: "MF CAREER BUILDER", descAr: "إدارة التطور المهني والوظيفي.", descEn: "Managing career and professional growth." },
+      "DESK-081": { ar: "MF SECURITY CENTER", en: "MF SECURITY CENTER", descAr: "مركز أمني لحماية الكمبيوتر.", descEn: "Security center for PC protection." },
+      "DESK-082": { ar: "MF PRIVACY GUARD", en: "MF PRIVACY GUARD", descAr: "إدارة الخصوصية وصلاحيات التطبيقات.", descEn: "Managing privacy and application permissions." },
+      "DESK-083": { ar: "MF NETWORK UNIVERSE", en: "MF NETWORK UNIVERSE", descAr: "إدارة ومراقبة الشبكات.", descEn: "Network management and monitoring." },
+      "DESK-084": { ar: "MF BACKUP UNIVERSE", en: "MF BACKUP UNIVERSE", descAr: "نسخ احتياطي واختبار الاستعادة.", descEn: "Backups and restore testing." },
+      "DESK-085": { ar: "MF ENCRYPTION VAULT", en: "MF ENCRYPTION VAULT", descAr: "تشفير الملفات وإدارة المفاتيح والخزائن.", descEn: "File encryption, key management, and vaults." },
+      "DESK-086": { ar: "MF DEVICE INTELLIGENCE", en: "MF DEVICE INTELLIGENCE", descAr: "التعرف على الأجهزة المتصلة وتحليلها.", descEn: "Identifying and analyzing connected devices." },
+      "DESK-087": { ar: "MF DIGITAL VAULT", en: "MF DIGITAL VAULT", descAr: "خزنة بيانات رقمية حساسة.", descEn: "Vault for sensitive digital data." },
+      "DESK-088": { ar: "MF ACCESS CONTROL", en: "MF ACCESS CONTROL", descAr: "إدارة صلاحيات الوصول.", descEn: "Access permissions management." },
+      "DESK-089": { ar: "MF INCIDENT RESPONSE", en: "MF INCIDENT RESPONSE", descAr: "إدارة الحوادث الأمنية والتقنية.", descEn: "Managing security and technical incidents." },
+      "DESK-090": { ar: "MF SYSTEM HEALTH", en: "MF SYSTEM HEALTH", descAr: "متابعة صحة الكمبيوتر والبرامج والأداء.", descEn: "Monitoring PC, software, and performance health." },
+      "DESK-091": { ar: "MF DIGITAL TWIN", en: "MF DIGITAL TWIN", descAr: "نسخة رقمية ومحاكاة جهاز أو مؤسسة أو مشروع.", descEn: "Digital twin and simulation of a device, organization, or project." },
+      "DESK-092": { ar: "MF WORLD SIMULATOR", en: "MF WORLD SIMULATOR", descAr: "محاكاة عوالم وأنظمة افتراضية.", descEn: "Simulating virtual worlds and systems." },
+      "DESK-093": { ar: "MF SPATIAL DESKTOP", en: "MF SPATIAL DESKTOP", descAr: "مساحة عمل مكانية ثلاثية الأبعاد.", descEn: "3D spatial workspace." },
+      "DESK-094": { ar: "MF VIRTUAL WORKSPACE", en: "MF VIRTUAL WORKSPACE", descAr: "مكاتب افتراضية للأفراد والفرق.", descEn: "Virtual offices for individuals and teams." },
+      "DESK-095": { ar: "MF DIGITAL ECOSYSTEM", en: "MF DIGITAL ECOSYSTEM", descAr: "إدارة المنظومة الرقمية للمستخدم.", descEn: "Managing the user's digital ecosystem." },
+      "DESK-096": { ar: "MF HUMAN COMPUTER INTERACTION", en: "MF HUMAN COMPUTER INTERACTION", descAr: "تطوير طرق التفاعل بين الإنسان والكمبيوتر.", descEn: "Developing human-computer interaction methods." },
+      "DESK-097": { ar: "MF RESOURCE ORCHESTRATOR", en: "MF RESOURCE ORCHESTRATOR", descAr: "توزيع موارد الكمبيوتر على البرامج والمهام.", descEn: "Distributing computer resources across apps and tasks." },
+      "DESK-098": { ar: "MF COMPUTE NETWORK", en: "MF COMPUTE NETWORK", descAr: "ربط أجهزة متعددة لتوزيع المهام الحسابية.", descEn: "Connecting multiple devices for distributed computing." },
+      "DESK-099": { ar: "MF UNIVERSAL COMPATIBILITY", en: "MF UNIVERSAL COMPATIBILITY", descAr: "تحسين توافق التطبيقات والملفات وبيئات العمل.", descEn: "Improving compatibility of apps, files, and work environments." },
+      "DESK-100": { ar: "MF OMNIVERSE DESKTOP", en: "MF OMNIVERSE DESKTOP", descAr: "البيئة الرقمية المتكاملة التي تجمع الوحدات السابقة.", descEn: "Integrated digital environment unifying all preceding modules." }
+    };
+
+    const keys = Object.keys(PROJECTS);
+    const params = new URLSearchParams(location.search);
+    let code = (params.get("id") || "DESK-002").toUpperCase();
+    if (!PROJECTS[code]) code = "DESK-002";
+    const idx = keys.indexOf(code);
+    const item = PROJECTS[code];
+
+    const I18N = {
+      ar: {
+        backProjects: "المشاريع", backHome: "الرئيسية", bcHome: "الرئيسية", bcLib: "مكتبة المشاريع",
+        previewTitle: "منطقة معاينة الواجهة والصور", previewNote: "يمكن إضافة صور الشاشة أو فيديو العرض هنا فور جاهزية التصميم النهائي.",
+        thumb: "لقطة", priceLabel: "السعر", priceVal: "قريبًا", billing: "شراء لمرة واحدة أو اشتراك شهري",
+        buy: "الشراء / الاشتراك (قريبًا)", dl: "التحميل (قريبًا)", contact: "تواصل للاستفسار أو الطلب المسبق",
+        mBank: "البنك", bank: "بنك Desktop 100", mStatus: "الحالة", status: "جاهز للعرض",
+        mPlat: "المنصة", plat: "Windows Desktop", mLic: "الترخيص", lic: "تجاري / شخصي",
+        prev: "السابق:", next: "التالي:", toggle: "EN"
+      },
+      en: {
+        backProjects: "Projects", backHome: "Home", bcHome: "Home", bcLib: "Projects Library",
+        previewTitle: "Interface & Media Preview", previewNote: "Screenshots or a demo video can be placed here once the final build is ready.",
+        thumb: "Preview", priceLabel: "Pricing", priceVal: "Coming Soon", billing: "One-time purchase or monthly plan",
+        buy: "Buy / Subscribe (Soon)", dl: "Download (Soon)", contact: "Contact / Pre-order",
+        mBank: "Bank", bank: "Desktop 100 Bank", mStatus: "Status", status: "Ready for Showcase",
+        mPlat: "Platform", plat: "Windows Desktop", mLic: "License", lic: "Commercial / Personal",
+        prev: "Previous:", next: "Next:", toggle: "AR"
+      }
+    };
+
+    let lang = localStorage.getItem("mfvector_lang") || "ar";
+    function render() {
+      const t = I18N[lang], isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.title = `${isAr ? item.ar : item.en} | MFVECTOR GROUP`;
+
+      document.getElementById("backProjects").textContent = t.backProjects;
+      document.getElementById("backHome").textContent = t.backHome;
+      document.getElementById("bcHome").textContent = t.bcHome;
+      document.getElementById("bcLib").textContent = t.bcLib;
+      document.getElementById("bcCurrent").textContent = code;
+      document.getElementById("langToggle").textContent = t.toggle;
+
+      document.getElementById("pCode").textContent = code;
+      document.getElementById("pTitle").textContent = isAr ? item.ar : item.en;
+      document.getElementById("pSubtitle").textContent = isAr ? item.descAr : item.descEn;
+      document.getElementById("previewTitle").textContent = t.previewTitle;
+      document.getElementById("previewNote").textContent = t.previewNote;
+      document.getElementById("thumb1").textContent = `${t.thumb} 1`;
+      document.getElementById("thumb2").textContent = `${t.thumb} 2`;
+      document.getElementById("thumb3").textContent = `${t.thumb} 3`;
+
+      document.getElementById("priceLabel").textContent = t.priceLabel;
+      document.getElementById("priceValue").textContent = t.priceVal;
+      document.getElementById("billingText").textContent = t.billing;
+      document.getElementById("buyBtn").textContent = t.buy;
+      document.getElementById("downloadBtn").textContent = t.dl;
+      document.getElementById("contactBtn").textContent = `${t.contact} (${code})`;
+
+      document.getElementById("metaList").innerHTML = `
+        <li><span>${t.mBank}</span><span>${t.bank}</span></li>
+        <li><span>${t.mStatus}</span><span>${t.status}</span></li>
+        <li><span>${t.mPlat}</span><span>${t.plat}</span></li>
+        <li><span>${t.mLic}</span><span>${t.lic}</span></li>
+      `;
+
+      const prevCode = keys[idx - 1], nextCode = keys[idx + 1];
+      const prevEl = document.getElementById("prevLink"), nextEl = document.getElementById("nextLink");
+      if (prevCode) {
+        prevEl.style.visibility = "visible";
+        prevEl.href = prevCode === "DESK-001" ? "desk-001.html" : `project.html?id=${prevCode}`;
+        prevEl.textContent = `${t.prev} ${prevCode}`;
+      } else { prevEl.style.visibility = "hidden"; }
+      if (nextCode) {
+        nextEl.style.visibility = "visible";
+        nextEl.href = `project.html?id=${nextCode}`;
+        nextEl.textContent = `${t.next} ${nextCode}`;
+      } else { nextEl.style.visibility = "hidden"; }
+    }
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("mfvector_lang", lang);
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
