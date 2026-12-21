@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MF NEXUS OS | MFVECTOR GROUP</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141418;
+      --card: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      --gold: #d4af37;
+      --gold-light: #f5e29f;
+      --silver: #c0c4cc;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --b-gold: rgba(212,175,55,0.32);
+      --b-soft: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, rgba(212,175,55,0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10,10,12,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--b-soft);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      color: var(--gold); font-weight: 800; letter-spacing: 1px;
+      text-decoration: none; font-size: 0.98rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--b-gold); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.84rem; text-decoration: none;
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .pill-btn:hover { background: rgba(212,175,55,0.14); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 18px 0; }
+
+    .breadcrumb {
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .breadcrumb a { color: var(--gold-light); text-decoration: none; }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      background-color: var(--surface);
+      border: 1px solid var(--b-soft);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .panel-gold { border-color: var(--b-gold); }
+
+    .code-badge {
+      display: inline-block;
+      background: rgba(212,175,55,0.12);
+      border: 1px solid var(--b-gold);
+      color: var(--gold-light);
+      padding: 3px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: #fff; margin-bottom: 10px; line-height: 1.25;
+    }
+    .subtitle { color: var(--silver); font-size: 1rem; margin-bottom: 20px; }
+
+    .preview-box {
+      width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: 1px dashed var(--b-gold);
+      background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(20,20,24,0.95));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .preview-box img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 12px;
+    }
+    .preview-title { color: var(--gold); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+    .preview-note { color: var(--muted); font-size: 0.88rem; }
+
+    .thumbs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .thumb {
+      aspect-ratio: 16 / 10; border-radius: 10px;
+      border: 1px solid var(--b-soft); background: rgba(255,255,255,0.02);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.78rem;
+    }
+
+    .price-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px; padding-bottom: 16px; margin-bottom: 18px;
+      border-bottom: 1px solid var(--b-soft);
+    }
+    .price-label { color: var(--muted); font-size: 0.9rem; }
+    .price-val { color: var(--gold); font-size: 1.7rem; font-weight: 800; }
+    .price-sub { color: var(--silver); font-size: 0.82rem; display: block; margin-top: 2px; }
+
+    .btn-block {
+      display: block; width: 100%; text-align: center;
+      padding: 13px 18px; border-radius: 12px;
+      font-weight: 700; font-size: 0.96rem; text-decoration: none;
+      border: none; cursor: pointer; transition: 0.2s ease;
+      margin-bottom: 10px;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b88c1e);
+      color: #0a0a0c;
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--b-gold);
+    }
+    .btn-outline:hover { background: rgba(212,175,55,0.12); }
+
+    .btn-disabled {
+      opacity: 0.65; cursor: default;
+    }
+
+    .meta-list {
+      margin-top: 18px; list-style: none;
+      border-top: 1px solid var(--b-soft); padding-top: 14px;
+    }
+    .meta-list li {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 7px 0; font-size: 0.88rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .meta-list span:first-child { color: var(--muted); }
+    .meta-list span:last-child { color: var(--text); font-weight: 600; }
+
+    .section { margin-top: 22px; }
+    .section h2 {
+      font-size: 1.2rem; color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+    .feat-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--b-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .feat-title { color: #fff; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .feat-desc { color: var(--muted); font-size: 0.86rem; }
+
+    footer {
+      text-align: center; color: var(--muted);
+      font-size: 0.84rem; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">MFVECTOR GROUP</a>
+      <div class="nav-actions">
+        <a href="projects.html" class="pill-btn" id="backProjects">المشاريع</a>
+        <a href="index.html" class="pill-btn" id="backHome">الرئيسية</a>
+        <button class="pill-btn" id="langToggle" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html" id="bcHome">الرئيسية</a> /
+      <a href="projects.html" id="bcLib">مكتبة المشاريع</a> /
+      <span id="bcCurrent">DESK-001</span>
+    </div>
+
+    <div class="hero-grid">
+      <!-- Right/Main Column: Preview & Info -->
+      <div>
+        <div class="panel">
+          <span class="code-badge" id="pCode">DESK-001</span>
+          <h1 id="pTitle">MF NEXUS OS</h1>
+          <p class="subtitle" id="pSubtitle"></p>
+
+          <div class="preview-box" id="previewBox">
+            <div class="preview-title" id="previewTitle"></div>
+            <div class="preview-note" id="previewNote"></div>
+          </div>
+
+          <div class="thumbs">
+            <div class="thumb" id="thumb1"></div>
+            <div class="thumb" id="thumb2"></div>
+            <div class="thumb" id="thumb3"></div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <h2 id="featuresHeading"></h2>
+          <div class="features-grid" id="featuresGrid"></div>
+        </div>
+      </div>
+
+      <!-- Left/Side Column: Pricing & Actions -->
+      <aside class="panel panel-gold">
+        <div class="price-row">
+          <div>
+            <span class="price-label" id="priceLabel"></span>
+            <span class="price-sub" id="billingText"></span>
+          </div>
+          <div class="price-val" id="priceValue"></div>
+        </div>
+
+        <a href="#" class="btn-block btn-gold" id="buyBtn"></a>
+        <a href="#" class="btn-block btn-outline" id="downloadBtn"></a>
+        <a href="contact.html" class="btn-block btn-outline" id="contactBtn"></a>
+
+        <ul class="meta-list" id="metaList"></ul>
+      </aside>
+    </div>
+
+    <footer>MFVECTOR GROUP — OWN THE TECH</footer>
+  </main>
+
+  <script>
+    // ======= عدّل بيانات هذا المشروع فقط عند إنشاء أي صفحة مشروع جديدة =======
+    const PROJECT = {
+      code: "DESK-001",
+      bankAr: "بنك Desktop 100",
+      bankEn: "Desktop 100 Bank",
+      statusAr: "جاهز للعرض — قيد الإعداد للإطلاق",
+      statusEn: "Ready for Showcase — Preparing Launch",
+      titleAr: "MF NEXUS OS",
+      titleEn: "MF NEXUS OS",
+      subtitleAr: "بيئة تشغيل موحدة تجمع التطبيقات والملفات والأجهزة والخدمات والمستخدمين في واجهة مركزية واحدة.",
+      subtitleEn: "A unified operating environment combining apps, files, devices, services, and users in one central interface.",
+      previewImage: "", // ضع رابط الصورة هنا مثل: "images/desk-001.png"
+      priceAr: "قريبًا",
+      priceEn: "Coming Soon",
+      billingAr: "شراء لمرة واحدة أو اشتراك شهري",
+      billingEn: "One-time purchase or monthly plan",
+      buyUrl: "",       // ضع رابط الدفع هنا (Paddle / Paymob / EasyKash)
+      downloadUrl: "",  // ضع رابط التحميل المباشر هنا عند جاهزية الملف
+      version: "v1.0",
+      platformAr: "Windows Desktop",
+      platformEn: "Windows Desktop",
+      licenseAr: "تجاري / شخصي",
+      licenseEn: "Commercial / Personal",
+      features: [
+        {
+          arT: "بيئة تشغيل موحدة", arD: "الوصول إلى جميع تطبيقاتك وملفاتك وخدماتك من مركز تحكم واحد منظم.",
+          enT: "Unified Workspace", enD: "Access all your apps, files, and services from one organized hub."
+        },
+        {
+          arT: "إدارة الأجهزة والخدمات", arD: "تنظيم الأجهزة المتصلة والخدمات المحلية والسحابية بسهولة.",
+          enT: "Device & Service Control", enD: "Easily organize connected devices alongside local and cloud services."
+        },
+        {
+          arT: "ملفات ومستخدمون متعددون", arD: "دعم مساحات عمل مستقلة لكل مستخدم مع فصل الإعدادات والصلاحيات.",
+          enT: "Multi-User Profiles", enD: "Independent workspaces per user with separate settings and permissions."
+        },
+        {
+          arT: "تكامل مع منظومة MFVECTOR", arD: "مهيّأ للربط المباشر مع باقي أدوات ومشاريع المؤسسة عند إطلاقها.",
+          enT: "MFVECTOR Integration", enD: "Designed to connect directly with future MFVECTOR tools and modules."
+        }
+      ]
+    };
+    // =========================================================================
+
+    const I18N = {
+      ar: {
+        backProjects: "المشاريع", backHome: "الرئيسية",
+        bcHome: "الرئيسية", bcLib: "مكتبة المشاريع",
+        previewTitle: "منطقة معاينة الواجهة والصور",
+        previewNote: "يمكن إضافة صور الشاشة أو فيديو العرض هنا فور جاهزية التصميم النهائي.",
+        thumb: "لقطة",
+        featuresHeading: "المميزات الرئيسية",
+        priceLabel: "السعر",
+        buyReady: "شراء / اشتراك الآن",
+        buySoon: "الشراء / الاشتراك (قريبًا)",
+        dlReady: "تحميل مباشر",
+        dlSoon: "التحميل (قريبًا)",
+        contact: "تواصل للاستفسار أو الطلب المسبق",
+        mBank: "البنك", mStatus: "الحالة", mVer: "الإصدار", mPlat: "المنصة", mLic: "الترخيص",
+        toggle: "EN"
+      },
+      en: {
+        backProjects: "Projects", backHome: "Home",
+        bcHome: "Home", bcLib: "Projects Library",
+        previewTitle: "Interface & Media Preview",
+        previewNote: "Screenshots or a demo video can be placed here once the final build is ready.",
+        thumb: "Preview",
+        featuresHeading: "Key Features",
+        priceLabel: "Pricing",
+        buyReady: "Buy / Subscribe Now",
+        buySoon: "Buy / Subscribe (Soon)",
+        dlReady: "Direct Download",
+        dlSoon: "Download (Soon)",
+        contact: "Contact / Pre-order",
+        mBank: "Bank", mStatus: "Status", mVer: "Version", mPlat: "Platform", mLic: "License",
+        toggle: "AR"
+      }
+    };
+
+    let lang = localStorage.getItem("mfvector_lang") || "ar";
+
+    function render() {
+      const t = I18N[lang];
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.title = `${isAr ? PROJECT.titleAr : PROJECT.titleEn} | MFVECTOR GROUP`;
+
+      document.getElementById("backProjects").textContent = t.backProjects;
+      document.getElementById("backHome").textContent = t.backHome;
+      document.getElementById("bcHome").textContent = t.bcHome;
+      document.getElementById("bcLib").textContent = t.bcLib;
+      document.getElementById("bcCurrent").textContent = PROJECT.code;
+      document.getElementById("langToggle").textContent = t.toggle;
+
+      document.getElementById("pCode").textContent = PROJECT.code;
+      document.getElementById("pTitle").textContent = isAr ? PROJECT.titleAr : PROJECT.titleEn;
+      document.getElementById("pSubtitle").textContent = isAr ? PROJECT.subtitleAr : PROJECT.subtitleEn;
+
+      const previewBox = document.getElementById("previewBox");
+      if (PROJECT.previewImage) {
+        previewBox.innerHTML = `<img src="${PROJECT.previewImage}" alt="${PROJECT.titleEn}" />`;
+      } else {
+        previewBox.innerHTML = `<div class="preview-title">${t.previewTitle}</div><div class="preview-note">${t.previewNote}</div>`;
+      }
+      document.getElementById("thumb1").textContent = `${t.thumb} 1`;
+      document.getElementById("thumb2").textContent = `${t.thumb} 2`;
+      document.getElementById("thumb3").textContent = `${t.thumb} 3`;
+
+      document.getElementById("featuresHeading").textContent = t.featuresHeading;
+      document.getElementById("featuresGrid").innerHTML = PROJECT.features.map(f => `
+        <div class="feat-card">
+          <div class="feat-title">${isAr ? f.arT : f.enT}</div>
+          <div class="feat-desc">${isAr ? f.arD : f.enD}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("priceLabel").textContent = t.priceLabel;
+      document.getElementById("priceValue").textContent = isAr ? PROJECT.priceAr : PROJECT.priceEn;
+      document.getElementById("billingText").textContent = isAr ? PROJECT.billingAr : PROJECT.billingEn;
+
+      const buyBtn = document.getElementById("buyBtn");
+      if (PROJECT.buyUrl) {
+        buyBtn.href = PROJECT.buyUrl;
+        buyBtn.textContent = t.buyReady;
+        buyBtn.classList.remove("btn-disabled");
+      } else {
+        buyBtn.href = "javascript:void(0)";
+        buyBtn.textContent = t.buySoon;
+        buyBtn.classList.add("btn-disabled");
+      }
+
+      const dlBtn = document.getElementById("downloadBtn");
+      if (PROJECT.downloadUrl) {
+        dlBtn.href = PROJECT.downloadUrl;
+        dlBtn.textContent = t.dlReady;
+        dlBtn.classList.remove("btn-disabled");
+      } else {
+        dlBtn.href = "javascript:void(0)";
+        dlBtn.textContent = t.dlSoon;
+        dlBtn.classList.add("btn-disabled");
+      }
+
+      document.getElementById("contactBtn").textContent = t.contact;
+
+      document.getElementById("metaList").innerHTML = `
+        <li><span>${t.mBank}</span><span>${isAr ? PROJECT.bankAr : PROJECT.bankEn}</span></li>
+        <li><span>${t.mStatus}</span><span>${isAr ? PROJECT.statusAr : PROJECT.statusEn}</span></li>
+        <li><span>${t.mVer}</span><span>${PROJECT.version}</span></li>
+        <li><span>${t.mPlat}</span><span>${isAr ? PROJECT.platformAr : PROJECT.platformEn}</span></li>
+        <li><span>${t.mLic}</span><span>${isAr ? PROJECT.licenseAr : PROJECT.licenseEn}</span></li>
+      `;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("mfvector_lang", lang);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
