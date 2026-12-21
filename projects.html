@@ -226,6 +226,11 @@
   "DESK-099": { ar: "MF UNIVERSAL COMPATIBILITY", en: "MF UNIVERSAL COMPATIBILITY", descAr: "تحسين توافق التطبيقات والملفات وبيئات العمل.", descEn: "Improving compatibility of apps, files, and work environments.", url: "", status: "ready" },
   "DESK-100": { ar: "MF OMNIVERSE DESKTOP", en: "MF OMNIVERSE DESKTOP", descAr: "البيئة الرقمية المتكاملة التي تجمع الوحدات السابقة.", descEn: "Integrated digital environment unifying all preceding modules.", url: "", status: "ready" }
 };
+Object.keys(FILLED_PROJECTS).forEach(code => {
+  if (code.startsWith("DESK-") && !FILLED_PROJECTS[code].url) {
+    FILLED_PROJECTS[code].url = `project.html?id=${code}`;
+  }
+});
 
 
     const BANKS = [
