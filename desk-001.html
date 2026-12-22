@@ -406,7 +406,6 @@
     </div>
 
     <div class="hero-grid">
-      <!-- Right/Main Column: Preview & Info -->
       <div>
         <div class="panel">
           <span class="code-badge" id="pCode">DESK-001</span>
@@ -431,7 +430,6 @@
         </div>
       </div>
 
-      <!-- Left/Side Column: Pricing & Actions -->
       <aside class="panel panel-gold">
         <div class="price-row">
           <div>
@@ -565,7 +563,7 @@
 
       const previewBox = document.getElementById("previewBox");
       if (PROJECT.previewImage) {
-        previewBox.innerHTML = `<img src="${PROJECT.previewImage}" alt="${PROJECT.titleEn}" />`;
+        previewBox.innerHTML = `<img src="${PROJECT.previewImage}" alt="${PROJECT.
       } else {
         previewBox.innerHTML = `<div class="preview-title">${t.previewTitle}</div><div class="preview-note">${t.previewNote}</div>`;
       }
@@ -606,3 +604,28 @@
         dlBtn.textContent = t.dlSoon;
         dlBtn.classList.add("btn-disabled");
       }
+
+      document.getElementById("contactBtn").textContent = t.contact;
+
+      const metaRows = [
+        [t.mBank, isAr ? PROJECT.bankAr : PROJECT.bankEn],
+        [t.mStatus, isAr ? PROJECT.statusAr : PROJECT.statusEn],
+        [t.mVer, PROJECT.version],
+        [t.mPlat, isAr ? PROJECT.platformAr : PROJECT.platformEn],
+        [t.mLic, isAr ? PROJECT.licenseAr : PROJECT.licenseEn]
+      ];
+      document.getElementById("metaList").innerHTML = metaRows
+        .map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`)
+        .join("");
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("mfvector_lang", lang);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
