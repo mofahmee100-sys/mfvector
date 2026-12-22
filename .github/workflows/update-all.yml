@@ -1,0 +1,50 @@
+name: Update All HTML Pages
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  update-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add translate="no" and Favicon to all HTML files
+        run: |
+          python3 - << 'EOF'
+          import glob
+
+          favicon = "  <link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306070a' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='%23d4af37'%3EMF%3C/text%3E%3C/svg%3E\" />"
+
+          for path in glob.glob("*.html"):
+              with open(path, "r", encoding="utf-8") as f:
+                  content = f.read()
+
+              changed = False
+
+              if 'translate="no"' not in content:
+                  if '<html lang="ar" dir="rtl">' in content:
+                      content = content.replace('<html lang="ar" dir="rtl">', '<html lang="ar" dir="rtl" translate="no">', 1)
+                      changed = True
+                  elif '<html lang="en" dir="ltr">' in content:
+                      content = content.replace('<html lang="en" dir="ltr">', '<html lang="en" dir="ltr" translate="no">', 1)
+                      changed = True
+
+              if 'rel="icon"' not in content and '</title>' in content:
+                  content = content.replace('</title>', '</title>\n' + favicon, 1)
+                  changed = True
+
+              if changed:
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(content)
+                  print(f"Updated: {path}")
+              else:
+                  print(f"Skipped (already updated): {path}")
+          EOF
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add *.html
+          git diff --staged --quiet || git commit -m "Add translate=no and favicon to all HTML pages"
+          git push
