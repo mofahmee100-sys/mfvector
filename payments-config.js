@@ -193,9 +193,9 @@ window.MF_PAYMENTS = {
   // ===== 3. إعدادات الأسعار والروابط لكل مشروع (أضف أي كود جديد هنا) =====
   products: {
     "DESK-001": {
-      priceUSD: null,            // مثال عند الإطلاق: 29
-      priceEGP: null,            // مثال عند الإطلاق: 499
-      priceSAR: null,            // مثال عند الإطلاق: 109
+      priceUSD: 29,            // مثال عند الإطلاق: 29
+      priceEGP: 499,            // مثال عند الإطلاق: 499
+      priceSAR: 109,            // مثال عند الإطلاق: 109
       billing: "one_time",       // "one_time" | "monthly" | "yearly" | "free"
       downloadUrl: "",           // رابط التحميل المباشر عند جاهزية الملف
       links: {
