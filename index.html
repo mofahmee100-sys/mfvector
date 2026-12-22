@@ -6,507 +6,790 @@
   <title>MFVECTOR GROUP | OWN THE TECH</title>
   <style>
     :root {
-      --bg-dark: #0a0a0c;
-      --bg-surface: #141418;
-      --bg-card: linear-gradient(145deg, rgba(25,25,30,0.96), rgba(12,12,15,0.98));
+      --bg-dark: #06070a;
+      --bg-surface: #0e1015;
+      --bg-card: linear-gradient(145deg, rgba(22, 24, 30, 0.96), rgba(10, 11, 15, 0.98));
       --gold: #d4af37;
+      --gold-bright: #f5d76e;
       --gold-light: #f5e29f;
-      --silver: #c0c4cc;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border-gold: rgba(212, 175, 55, 0.28);
+      --silver: #cbd5e1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.35);
       --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top center, #1b1b22 0%, var(--bg-dark) 55%);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 75% 15%, rgba(212, 175, 55, 0.13), transparent 38%),
+        radial-gradient(circle at 20% 0%, rgba(212, 175, 55, 0.07), transparent 35%),
+        var(--bg-dark);
       color: var(--text-main);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.7;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      background: rgba(10, 10, 12, 0.85);
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Utility Bar */
+    .topbar {
+      background: rgba(5, 6, 8, 0.96);
       border-bottom: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 20px;
+    .topbar-inner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 0;
     }
-    .brand {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-decoration: none;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--silver);
-      text-decoration: none;
-      font-size: 13px;
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover { color: var(--gold); }
-
+    .topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .topbar-item { display: inline-flex; align-items: center; gap: 6px; }
+    .topbar-item span.icon { color: var(--gold); }
     .lang-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 55, 0.08);
+      background: rgba(212, 175, 55, 0.12);
       color: var(--gold-light);
-      font-size: 12px;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .lang-btn:hover {
-      background: var(--gold);
-      color: var(--bg-dark);
     }
 
-    /* Container */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
+    /* Main Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 10, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, #2a2414, #090a0d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+    .brand-text small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      letter-spacing: 1.4px;
     }
 
-    /* Hero */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--silver);
+      transition: 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.08));
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    /* Hero Section */
     .hero {
-      padding: 64px 0 48px;
-      text-align: center;
+      padding: 56px 0 36px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
     }
     .badge {
       display: inline-block;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 1.6px;
+      color: var(--gold-light);
       border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 55, 0.06);
-      margin-bottom: 20px;
+      background: rgba(212, 175, 55, 0.08);
+      margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(30px, 7vw, 56px);
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 10%, var(--gold-bright) 55%, #ffffff 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
-    .en-tagline {
-      font-size: clamp(15px, 3vw, 22px);
-      letter-spacing: 4px;
-      color: var(--silver);
-      font-weight: 600;
+    .hero-tagline {
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+      font-weight: 700;
+      color: var(--gold-light);
       margin-bottom: 14px;
     }
     .hero-sub {
-      font-size: clamp(16px, 3.2vw, 21px);
-      color: var(--text-main);
-      max-width: 680px;
-      margin: 0 auto 28px;
+      color: var(--silver);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin-bottom: 18px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+    .hero-badges span {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.1);
+      color: #f5e29f;
+      font-size: 0.82rem;
+    }
+    .hero-badges span.neutral {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e5e7eb;
     }
     .hero-buttons {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .btn-primary, .btn-outline {
-      display: inline-block;
-      padding: 11px 24px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
     .btn-primary {
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      color: var(--bg-dark);
+      background: linear-gradient(135deg, #f5d76e, #d4af37, #b8911f);
+      color: #0b0b0d;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-gold);
+      transition: transform 0.2s ease;
     }
+    .btn-primary:hover { transform: translateY(-2px); }
     .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-light);
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
       border: 1px solid var(--border-gold);
-      color: var(--silver);
-      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
     }
-    .btn-primary:hover, .btn-outline:hover {
-      transform: translateY(-2px);
-      opacity: 0.92;
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.12); }
+
+    /* Hero Emblem Panel */
+    .hero-visual {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.18), rgba(12, 13, 18, 0.95) 68%);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-gold);
+    }
+    .emblem-ring {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 38px rgba(212, 175, 55, 0.28), inset 0 0 24px rgba(212, 175, 55, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, #241f12, #07080b);
+    }
+    .emblem-ring .mf {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff3c4, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .emblem-ring .vec {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--silver);
+      margin-top: 4px;
+    }
+    .hero-visual h3 {
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .hero-visual p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
     }
 
-    /* Sections */
-    section {
-      padding: 40px 0;
+    /* Quick Divisions Strip */
+    .divisions-strip {
+      margin: 26px 0 42px;
+      background: rgba(14, 16, 21, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
     }
-    .section-head {
+    .div-chip {
       text-align: center;
-      margin-bottom: 28px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    .div-chip:hover {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: var(--border-gold);
+    }
+    .div-chip .ic { font-size: 1.25rem; color: var(--gold); margin-bottom: 4px; display: block; }
+    .div-chip strong { display: block; font-size: 0.84rem; color: var(--text-main); }
+    .div-chip small { display: block; font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Section Headings */
+    .section { margin: 46px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
     }
     .section-head h2 {
-      font-size: clamp(22px, 4.5vw, 32px);
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
       color: var(--gold-light);
-      margin-bottom: 8px;
     }
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 14px;
-      max-width: 620px;
-      margin: 0 auto;
+    .section-head a.more {
+      font-size: 0.85rem;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 5px 14px;
+      border-radius: 999px;
     }
 
-    /* About Box */
-    .about-card {
+    /* Featured Store Products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.22s ease;
+    }
+    .product-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-gold);
+    }
+    .prod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prod-code {
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .prod-status { font-size: 0.74rem; color: var(--text-muted); }
+    .product-card h3 { font-size: 1.08rem; color: var(--text-main); margin-top: 4px; }
+    .product-card p { font-size: 0.85rem; color: var(--text-muted); }
+    .prod-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .prod-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .btn-buy {
+      background: linear-gradient(135deg, #f5d76e, #d4af37);
+      color: #0b0b0d;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+
+    /* Info Trio Cards (About / Store / Payments) */
+    .trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .about-card p {
-      color: #d1d5db;
-      font-size: 15px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    /* Grid Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 24px 20px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-3px);
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 11px;
-      color: var(--gold);
-      border: 1px solid var(--border-gold);
-      border-radius: 999px;
-      padding: 2px 10px;
-      margin-bottom: 12px;
-    }
-    .card h3 {
-      font-size: 17px;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-    .card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
+    .info-card h3 { color: var(--gold-light); font-size: 1.05rem; }
+    .info-card p { color: var(--silver); font-size: 0.86rem; }
 
     /* Footer */
     footer {
-      margin-top: 44px;
-      border-top: 1px solid var(--border-soft);
-      background: rgba(10, 10, 12, 0.9);
-      padding: 28px 20px 32px;
-      text-align: center;
+      margin-top: 56px;
+      background: #040507;
+      border-top: 1px solid var(--border-gold);
+      padding: 28px 0 22px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
     }
-    .legal-links {
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 20px;
-      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .legal-links a {
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      padding-top: 16px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
       color: var(--silver);
-      text-decoration: none;
-      font-size: 13px;
-      transition: color 0.2s ease;
-    }
-    .legal-links a:hover { color: var(--gold); }
-    .copyright {
-      font-size: 12px;
-      color: #6b7280;
     }
 
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-      .hero { padding: 48px 0 36px; }
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .divisions-strip { grid-template-columns: repeat(3, 1fr); }
+      .products-grid, .trio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .divisions-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav-inner { justify-content: center; }
+      .nav-links { justify-content: center; }
+      .topbar-inner { justify-content: center; }
+      .hero { padding: 36px 0 24px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#top" class="brand">MFVECTOR GROUP</a>
-      <div class="nav-actions">
-        <ul class="nav-links">
-          <li><a href="#about" data-i18n="nav_about">عن المؤسسة</a></li>
-          <li><a href="#divisions" data-i18n="nav_divisions">مجالات العمل</a></li>
-          <li><a href="projects.html" data-i18n="nav_projects">المشاريع</a></li>
-          <li><a href="contact.html" data-i18n="nav_contact">اتصل بنا</a></li>
-        </ul>
-        <button id="langToggle" class="lang-btn" type="button">EN</button>
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <span class="topbar-item"><span class="icon">●</span> <span data-i18n="top_support">دعم فني 24/7</span></span>
+        <a href="contact.html" class="topbar-item"><span class="icon">✉</span> support@mfvector.com</a>
       </div>
+      <div class="topbar-group">
+        <a href="projects.html" class="topbar-item" data-i18n="top_catalog">كتالوج المشاريع (1,480)</a>
+        <button id="langToggle" class="lang-btn">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">MF</div>
+        <div class="brand-text">
+          <strong>MFVECTOR GROUP</strong>
+          <small data-i18n="brand_sub">OWN THE TECH • امتلك التكنولوجيا</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active" data-i18n="nav_home">الرئيسية</a>
+        <a href="#divisions" data-i18n="nav_solutions">الأقسام</a>
+        <a href="#store" data-i18n="nav_store">المتجر</a>
+        <a href="projects.html" data-i18n="nav_projects">المشاريع</a>
+        <a href="#about" data-i18n="nav_about">عن المجموعة</a>
+        <a href="contact.html" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="badge" data-i18n="hero_badge">DIGITAL HEADQUARTERS</div>
-      <h1>MFVECTOR GROUP</h1>
-      <div class="en-tagline">OWN THE TECH</div>
-      <p class="hero-sub" data-i18n="hero_sub">امتلك التكنولوجيا .. اصنع المستقبل — منظومة رقمية متكاملة لبناء البرمجيات، التطبيقات، الحلول البصرية، والمنتجات الرقمية.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0;">
-  <span style="padding:6px 14px;border-radius:999px;border:1px solid rgba(212,175,55,0.45);background:rgba(212,175,55,0.1);color:#f5e29f;font-size:0.85rem;">
-    1,480 خانة مشروع مُهيكلة
-  </span>
-  <span style="padding:6px 14px;border-radius:999px;border:1px solid rgba(212,175,55,0.45);background:rgba(212,175,55,0.1);color:#f5e29f;font-size:0.85rem;">
-    17 طريقة دفع عالمية ومحلية مُجهّزة
-  </span>
-  <span style="padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#e5e7eb;font-size:0.85rem;">
-    عربي / إنجليزي • Desktop 100 جاهز للتصفح
-  </span>
-</div>
+      <div class="hero-grid">
+        <div>
+          <div class="badge" data-i18n="hero_badge">MFVECTOR DIGITAL ECOSYSTEM</div>
+          <h1>MFVECTOR GROUP</h1>
+          <div class="hero-tagline" data-i18n="hero_tag">نبني المستقبل الرقمي — Building the Digital Future</div>
+          <p class="hero-sub" data-i18n="hero_sub">
+            منظومة تقنية متكاملة تجمع الموقع الرسمي للمجموعة والمتجر الإلكتروني لتوزيع البرمجيات، الأدوات المكتبية، والحلول الرقمية الاحترافية بمرونة عالمية ومحلية.
+          </p>
 
-      <div class="hero-buttons">
-        <a href="projects.html" class="btn-primary" data-i18n="btn_projects">استعرض المشاريع</a>
-        <a href="#divisions" class="btn-outline" data-i18n="btn_divisions">مجالات العمل</a>
+          <div class="hero-badges">
+            <span data-i18n="b1">1,480 خانة مشروع مُهيكلة</span>
+            <span data-i18n="b2">17 طريقة دفع عالمية ومحلية مُجهّزة</span>
+            <span class="neutral" data-i18n="b3">عربي / إنجليزي • Desktop 100 جاهز للتصفح</span>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#store" class="btn-primary" data-i18n="btn_store">تصفّح المتجر الإلكتروني</a>
+            <a href="projects.html" class="btn-outline" data-i18n="btn_projects">استكشف بنك المشاريع</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="emblem-ring">
+            <div class="mf">MF</div>
+            <div class="vec">VECTOR</div>
+          </div>
+          <h3>OWN THE TECH</h3>
+          <p data-i18n="visual_sub">امتلك التكنولوجيا .. اصنع المستقبل</p>
+        </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about">
+    <!-- Divisions Strip -->
+    <section id="divisions" class="divisions-strip">
+      <a href="projects.html" class="div-chip">
+        <span class="ic">◆</span>
+        <strong>MF DESKTOP</strong>
+        <small data-i18n="d1">100 مشروع مكتبي</small>
+      </a>
+      <a href="projects.html" class="div-chip">
+        <span class="ic">✦</span>
+        <strong>MF AI / IP-1000</strong>
+        <small data-i18n="d2">بنك الابتكارات الذكية</small>
+      </a>
+      <a href="projects.html" class="div-chip">
+        <span class="ic">◈</span>
+        <strong>MF PREV-200</strong>
+        <small data-i18n="d3">أدوات وبرمجيات سابقة</small>
+      </a>
+      <a href="projects.html" class="div-chip">
+        <span class="ic">⬡</span>
+        <strong>MF SEC8-80</strong>
+        <small data-i18n="d4">القطاعات الثمانية</small>
+      </a>
+      <a href="projects.html" class="div-chip">
+        <span class="ic">✚</span>
+        <strong>MF HEALTH</strong>
+        <small data-i18n="d5">100 إضافة رقمية</small>
+      </a>
+      <a href="#store" class="div-chip">
+        <span class="ic">❖</span>
+        <strong>MF STORE</strong>
+        <small data-i18n="d6">المتجر الرسمي</small>
+      </a>
+    </section>
+
+    <!-- Featured Digital Store Products -->
+    <section id="store" class="section">
       <div class="section-head">
-        <h2 data-i18n="about_title">عن المؤسسة</h2>
+        <h2 data-i18n="store_title">المنتجات الرقمية المميزة — Featured Store</h2>
+        <a href="projects.html" class="more" data-i18n="store_all">عرض كل المشاريع ←</a>
       </div>
-      <div class="about-card">
-        <p data-i18n="about_text">تأسست <strong>MFVECTOR GROUP</strong> لتكون المقر الرقمي الموحّد لابتكار وتطوير الأدوات البرمجية، تطبيقات الهواتف والويب، الألعاب التفاعلية، وأعمال التصميم والرندر ثلاثي الأبعاد، مع التركيز على الجودة العالية وتجربة المستخدم الاحترافية للسوق المصري والعربي والعالمي.</p>
+
+      <div class="products-grid">
+        <article class="product-card">
+          <div>
+            <div class="prod-top">
+              <span class="prod-code">DESK-001</span>
+              <span class="prod-status" data-i18n="st_ready">قيد التجهيز للإطلاق</span>
+            </div>
+            <h3>MF NEXUS OS</h3>
+            <p data-i18n="p1_desc">نظام تشغيل مكتبي متكامل وبيئة عمل احترافية تجمع أدوات الإنتاجية وإدارة الملفات والمشاريع على Windows Desktop.</p>
+          </div>
+          <div class="prod-actions">
+            <span class="prod-price">$29 / 499 EGP</span>
+            <a href="desk-001.html" class="btn-buy" data-i18n="btn_details">التفاصيل والدفع</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <div class="prod-top">
+              <span class="prod-code">DESK-002</span>
+              <span class="prod-status" data-i18n="st_soon">مُجهّز في الكتالوج</span>
+            </div>
+            <h3 data-i18n="p2_title">تطبيق مكتبي — Desktop Suite</h3>
+            <p data-i18n="p2_desc">مرتبط ديناميكيًا بنظام الصفحات الموحّد ولوحة طرق الدفع العالمية والمحلية (17 طريقة دفع مُجهّزة).</p>
+          </div>
+          <div class="prod-actions">
+            <span class="prod-price" data-i18n="price_soon">يُحدّد عند الإطلاق</span>
+            <a href="project.html?id=DESK-002" class="btn-buy" data-i18n="btn_view">معاينة الصفحة</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <div class="prod-top">
+              <span class="prod-code">IP-1000</span>
+              <span class="prod-status" data-i18n="st_bank">بنك مشاريع</span>
+            </div>
+            <h3 data-i18n="p3_title">حزمة الابتكارات والذكاء الاصطناعي</h3>
+            <p data-i18n="p3_desc">منصة برمجية قابلة للتوسّع تضم 1,000 خانة مشروع مخصصة للتطبيقات والأدوات الرقمية وحلول الأتمتة.</p>
+          </div>
+          <div class="prod-actions">
+            <span class="prod-price" data-i18n="price_catalog">ضمن الكتالوج</span>
+            <a href="projects.html" class="btn-buy" data-i18n="btn_browse">تصفّح الكتالوج</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Divisions -->
-    <section id="divisions">
-      <div class="section-head">
-        <h2 data-i18n="div_title">مجالات العمل</h2>
-        <p data-i18n="div_sub">أربعة قطاعات رئيسية تعمل بتكامل لتقديم حلول رقمية عملية وموثوقة</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <span class="card-tag" data-i18n="div1_tag">قطاع 01</span>
-          <h3 data-i18n="div1_title">تطوير البرمجيات والأدوات</h3>
-          <p data-i18n="div1_desc">بناء تطبيقات ويب، إضافات متصفح، وأدوات إنتاجية وإدارية سريعة تعمل بكفاءة عالية.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag" data-i18n="div2_tag">قطاع 02</span>
-          <h3 data-i18n="div2_title">التطبيقات والألعاب</h3>
-          <p data-i18n="div2_desc">تصميم تطبيقات أندرويد وتطبيقات ويب تقدمية (PWA) وألعاب ألغاز عربية وتفاعلية.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag" data-i18n="div3_tag">قطاع 03</span>
-          <h3 data-i18n="div3_title">التصميم والـ 3D والرندر</h3>
-          <p data-i18n="div3_desc">إنتاج هويات بصرية، مشاهد ثلاثية الأبعاد، ومحتوى أنيميشن احترافي بمعايير عصرية.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag" data-i18n="div4_tag">قطاع 04</span>
-          <h3 data-i18n="div4_title">المتاجر والمنتجات الرقمية</h3>
-          <p data-i18n="div4_desc">إنشاء متاجر إلكترونية ومنصات بيع لمنتجاتنا الرقمية والأدوات التقنية جاهزة للاستخدام.</p>
-        </article>
-      </div>
-    </section>
+    <!-- Trio Info Cards -->
+    <section id="about" class="section">
+      <div class="trio-grid">
+        <div class="info-card">
+          <div>
+            <h3 data-i18n="c1_t">عن مجموعة MFVECTOR</h3>
+            <p data-i18n="c1_p">مجموعة تقنية مستقلة تركز على بناء البرمجيات المكتبية، وتطبيقات الويب، والأدوات الرقمية المصممة للأفراد والشركات في مصر والعالم العربي والسوق العالمي.</p>
+          </div>
+          <a href="projects.html" class="btn-outline" style="align-self:flex-start;" data-i18n="c1_b">استعراض البنوك الخمسة</a>
+        </div>
 
-    <!-- Projects -->
-    <section id="projects">
-      <div class="section-head">
-        <h2 data-i18n="proj_title">أبرز المشاريع</h2>
-        <p data-i18n="proj_sub">نماذج مختارة من المشاريع البرمجية والرقمية الجاري تطويرها وإطلاقها</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <span class="card-tag" data-i18n="status_dev">قيد التطوير</span>
-          <h3 data-i18n="p1_title">كلمات بلس (Kalimat Plus)</h3>
-          <p data-i18n="p1_desc">لعبة ألغاز كلمات عربية تفاعلية للأندرويد تضم 1000 مرحلة متدرجة الصعوبة مع نظام تلميحات ذكي.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag" data-i18n="status_proto">نموذج أولي</span>
-          <h3 data-i18n="p2_title">المُحيط (Al-Muheet)</h3>
-          <p data-i18n="p2_desc">مركز إنتاجية متكامل للمتصفح وسطح المكتب يجمع الحافظة الذكية، الترجمة، التقاط الشاشة مع OCR، والمزيد.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag" data-i18n="status_dev">قيد التطوير</span>
-          <h3 data-i18n="p3_title">MF Manager</h3>
-          <p data-i18n="p3_desc">تطبيق متكامل لإدارة المخزون والمستلزمات والمشتريات مع أدوات تصدير مستندات وتقارير منظمة.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag" data-i18n="status_proto">نموذج أولي</span>
-          <h3 data-i18n="p4_title">LivoCash</h3>
-          <p data-i18n="p4_desc">تطبيق ويب تقدمي (PWA) ثنائي اللغة لإدارة المحافظ والتحويلات عبر أكواد USSD ورموز QR.</p>
-        </article>
+        <div class="info-card">
+          <div>
+            <h3 data-i18n="c2_t">طرق الدفع العالمية والمحلية</h3>
+            <p data-i18n="c2_p">بنية دفع موحّدة ومُجهّزة لدعم 17 طريقة دفع تشمل Paddle وLemon Squeezy وEasyKash وPaymob وInstaPay وVodafone Cash وFawry وRIZON.</p>
+          </div>
+          <a href="desk-001.html" class="btn-outline" style="align-self:flex-start;" data-i18n="c2_b">معاينة لوحة الدفع</a>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <h3 data-i18n="c3_t">الدعم والتواصل والسياسات</h3>
+            <p data-i18n="c3_p">التزام كامل بالشفافية في سياسة الخصوصية والشروط والأحكام وسياسة الاسترداد لضمان تجربة شراء رقمية واضحة وآمنة.</p>
+          </div>
+          <a href="contact.html" class="btn-outline" style="align-self:flex-start;" data-i18n="c3_b">تواصل معنا</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <nav class="legal-links" aria-label="Legal Links">
-      <a href="privacy.html" data-i18n="foot_privacy">سياسة الخصوصية</a>
-      <a href="terms.html" data-i18n="foot_terms">الشروط والأحكام</a>
-      <a href="refund.html" data-i18n="foot_refund">سياسة الاسترجاع</a>
-      <a href="contact.html" data-i18n="foot_contact">اتصل بنا</a>
-    </nav>
-    <p class="copyright" data-i18n="foot_copy">© 2026 MFVECTOR GROUP. جميع الحقوق محفوظة.</p>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav_home">الرئيسية</a>
+        <a href="projects.html" data-i18n="nav_projects">المشاريع</a>
+        <a href="contact.html" data-i18n="nav_contact">تواصل معنا</a>
+        <a href="privacy.html" data-i18n="f_privacy">سياسة الخصوصية</a>
+        <a href="terms.html" data-i18n="f_terms">الشروط والأحكام</a>
+        <a href="refund.html" data-i18n="f_refund">سياسة الاسترداد</a>
+      </div>
+      <div>mfvector.com</div>
+      <div class="footer-copy">MFVECTOR GROUP — OWN THE TECH</div>
+    </div>
   </footer>
 
   <script>
-    const translations = {
+    const dict = {
       ar: {
-        nav_about: "عن المؤسسة",
-        nav_divisions: "مجالات العمل",
+        top_support: "دعم فني 24/7",
+        top_catalog: "كتالوج المشاريع (1,480)",
+        brand_sub: "OWN THE TECH • امتلك التكنولوجيا",
+        nav_home: "الرئيسية",
+        nav_solutions: "الأقسام",
+        nav_store: "المتجر",
         nav_projects: "المشاريع",
-        nav_contact: "اتصل بنا",
-        hero_badge: "المقر الرقمي الرسمي",
-        hero_sub: "امتلك التكنولوجيا .. اصنع المستقبل — منظومة رقمية متكاملة لبناء البرمجيات، التطبيقات، الحلول البصرية، والمنتجات الرقمية.",
-        btn_projects: "استعرض المشاريع",
-        btn_divisions: "مجالات العمل",
-        about_title: "عن المؤسسة",
-        about_text: "تأسست <strong>MFVECTOR GROUP</strong> لتكون المقر الرقمي الموحّد لابتكار وتطوير الأدوات البرمجية، تطبيقات الهواتف والويب، الألعاب التفاعلية، وأعمال التصميم والرندر ثلاثي الأبعاد، مع التركيز على الجودة العالية وتجربة المستخدم الاحترافية للسوق المصري والعربي والعالمي.",
-        div_title: "مجالات العمل",
-        div_sub: "أربعة قطاعات رئيسية تعمل بتكامل لتقديم حلول رقمية عملية وموثوقة",
-        div1_tag: "قطاع 01",
-        div1_title: "تطوير البرمجيات والأدوات",
-        div1_desc: "بناء تطبيقات ويب، إضافات متصفح، وأدوات إنتاجية وإدارية سريعة تعمل بكفاءة عالية.",
-        div2_tag: "قطاع 02",
-        div2_title: "التطبيقات والألعاب",
-        div2_desc: "تصميم تطبيقات أندرويد وتطبيقات ويب تقدمية (PWA) وألعاب ألغاز عربية وتفاعلية.",
-        div3_tag: "قطاع 03",
-        div3_title: "التصميم والـ 3D والرندر",
-        div3_desc: "إنتاج هويات بصرية، مشاهد ثلاثية الأبعاد، ومحتوى أنيميشن احترافي بمعايير عصرية.",
-        div4_tag: "قطاع 04",
-        div4_title: "المتاجر والمنتجات الرقمية",
-        div4_desc: "إنشاء متاجر إلكترونية ومنصات بيع لمنتجاتنا الرقمية والأدوات التقنية جاهزة للاستخدام.",
-        proj_title: "أبرز المشاريع",
-        proj_sub: "نماذج مختارة من المشاريع البرمجية والرقمية الجاري تطويرها وإطلاقها",
-        status_dev: "قيد التطوير",
-        status_proto: "نموذج أولي",
-        p1_title: "كلمات بلس (Kalimat Plus)",
-        p1_desc: "لعبة ألغاز كلمات عربية تفاعلية للأندرويد تضم 1000 مرحلة متدرجة الصعوبة مع نظام تلميحات ذكي.",
-        p2_title: "المُحيط (Al-Muheet)",
-        p2_desc: "مركز إنتاجية متكامل للمتصفح وسطح المكتب يجمع الحافظة الذكية، الترجمة، التقاط الشاشة مع OCR، والمزيد.",
-        p3_title: "MF Manager",
-        p3_desc: "تطبيق متكامل لإدارة المخزون والمستلزمات والمشتريات مع أدوات تصدير مستندات وتقارير منظمة.",
-        p4_title: "LivoCash",
-        p4_desc: "تطبيق ويب تقدمي (PWA) ثنائي اللغة لإدارة المحافظ والتحويلات عبر أكواد USSD ورموز QR.",
-        foot_privacy: "سياسة الخصوصية",
-        foot_terms: "الشروط والأحكام",
-        foot_refund: "سياسة الاسترجاع",
-        foot_contact: "اتصل بنا",
-        foot_copy: "© 2026 MFVECTOR GROUP. جميع الحقوق محفوظة."
+        nav_about: "عن المجموعة",
+        nav_contact: "تواصل معنا",
+        hero_badge: "MFVECTOR DIGITAL ECOSYSTEM",
+        hero_tag: "نبني المستقبل الرقمي — Building the Digital Future",
+        hero_sub: "منظومة تقنية متكاملة تجمع الموقع الرسمي للمجموعة والمتجر الإلكتروني لتوزيع البرمجيات، الأدوات المكتبية، والحلول الرقمية الاحترافية بمرونة عالمية ومحلية.",
+        b1: "1,480 خانة مشروع مُهيكلة",
+        b2: "17 طريقة دفع عالمية ومحلية مُجهّزة",
+        b3: "عربي / إنجليزي • Desktop 100 جاهز للتصفح",
+        btn_store: "تصفّح المتجر الإلكتروني",
+        btn_projects: "استكشف بنك المشاريع",
+        visual_sub: "امتلك التكنولوجيا .. اصنع المستقبل",
+        d1: "100 مشروع مكتبي",
+        d2: "بنك الابتكارات الذكية",
+        d3: "أدوات وبرمجيات سابقة",
+        d4: "القطاعات الثمانية",
+        d5: "100 إضافة رقمية",
+        d6: "المتجر الرسمي",
+        store_title: "المنتجات الرقمية المميزة — Featured Store",
+        store_all: "عرض كل المشاريع ←",
+        st_ready: "قيد التجهيز للإطلاق",
+        st_soon: "مُجهّز في الكتالوج",
+        st_bank: "بنك مشاريع",
+        p1_desc: "نظام تشغيل مكتبي متكامل وبيئة عمل احترافية تجمع أدوات الإنتاجية وإدارة الملفات والمشاريع على Windows Desktop.",
+        p2_title: "تطبيق مكتبي — Desktop Suite",
+        p2_desc: "مرتبط ديناميكيًا بنظام الصفحات الموحّد ولوحة طرق الدفع العالمية والمحلية (17 طريقة دفع مُجهّزة).",
+        p3_title: "حزمة الابتكارات والذكاء الاصطناعي",
+        p3_desc: "منصة برمجية قابلة للتوسّع تضم 1,000 خانة مشروع مخصصة للتطبيقات والأدوات الرقمية وحلول الأتمتة.",
+        price_soon: "يُحدّد عند الإطلاق",
+        price_catalog: "ضمن الكتالوج",
+        btn_details: "التفاصيل والدفع",
+        btn_view: "معاينة الصفحة",
+        btn_browse: "تصفّح الكتالوج",
+        c1_t: "عن مجموعة MFVECTOR",
+        c1_p: "مجموعة تقنية مستقلة تركز على بناء البرمجيات المكتبية، وتطبيقات الويب، والأدوات الرقمية المصممة للأفراد والشركات في مصر والعالم العربي والسوق العالمي.",
+        c1_b: "استعراض البنوك الخمسة",
+        c2_t: "طرق الدفع العالمية والمحلية",
+        c2_p: "بنية دفع موحّدة ومُجهّزة لدعم 17 طريقة دفع تشمل Paddle وLemon Squeezy وEasyKash وPaymob وInstaPay وVodafone Cash وFawry وRIZON.",
+        c2_b: "معاينة لوحة الدفع",
+        c3_t: "الدعم والتواصل والسياسات",
+        c3_p: "التزام كامل بالشفافية في سياسة الخصوصية والشروط والأحكام وسياسة الاسترداد لضمان تجربة شراء رقمية واضحة وآمنة.",
+        c3_b: "تواصل معنا",
+        f_privacy: "سياسة الخصوصية",
+        f_terms: "الشروط والأحكام",
+        f_refund: "سياسة الاسترداد"
       },
       en: {
-        nav_about: "About",
-        nav_divisions: "Divisions",
+        top_support: "Support 24/7",
+        top_catalog: "Project Catalog (1,480)",
+        brand_sub: "OWN THE TECH • Digital Group",
+        nav_home: "Home",
+        nav_solutions: "Divisions",
+        nav_store: "Store",
         nav_projects: "Projects",
+        nav_about: "About",
         nav_contact: "Contact",
-        hero_badge: "DIGITAL HEADQUARTERS",
-        hero_sub: "Own the Tech. Shape the Future — A unified digital ecosystem for building software, apps, 3D visuals, and digital products.",
+        hero_badge: "MFVECTOR DIGITAL ECOSYSTEM",
+        hero_tag: "Building the Digital Future",
+        hero_sub: "A unified technology ecosystem combining the official corporate website and digital store for desktop software, productivity tools, and scalable digital solutions.",
+        b1: "1,480 Structured Project Slots",
+        b2: "17 Global & Local Payment Methods Ready",
+        b3: "AR / EN • Desktop 100 Ready to Browse",
+        btn_store: "Visit Our Store",
         btn_projects: "Explore Projects",
-        btn_divisions: "Our Divisions",
-        about_title: "About MFVECTOR GROUP",
-        about_text: "<strong>MFVECTOR GROUP</strong> is a unified digital headquarters dedicated to creating software utilities, mobile and web apps, interactive games, and 3D design & rendering projects—built with precision and usability for Egypt, the Arab region, and global markets.",
-        div_title: "Core Divisions",
-        div_sub: "Four integrated pillars delivering practical, reliable digital solutions",
-        div1_tag: "DIV 01",
-        div1_title: "Software & Utilities",
-        div1_desc: "Building fast web applications, browser extensions, and productivity & management tools.",
-        div2_tag: "DIV 02",
-        div2_title: "Apps & Games",
-        div2_desc: "Crafting Android apps, Progressive Web Apps (PWAs), and engaging Arabic puzzle games.",
-        div3_tag: "DIV 03",
-        div3_title: "3D Design & Rendering",
-        div3_desc: "Producing brand identities, 3D scenes, and modern animated visual storytelling.",
-        div4_tag: "DIV 04",
-        div4_title: "Digital Stores & Products",
-        div4_desc: "Launching e-commerce storefronts for ready-to-use digital tools and creative assets.",
-        proj_title: "Featured Projects",
-        proj_sub: "Selected software and digital products currently in active development",
-        status_dev: "In Development",
-        status_proto: "Prototype",
-        p1_title: "Kalimat Plus",
-        p1_desc: "An Arabic word-puzzle Android game featuring 1,000 progressive levels and a smart hint system.",
-        p2_title: "Al-Muheet",
-        p2_desc: "An all-in-one browser and desktop productivity hub with smart clipboard, translation, and OCR capture.",
-        p3_title: "MF Manager",
-        p3_desc: "An inventory, laboratory supplies, and procurement app with structured document export tools.",
-        p4_title: "LivoCash",
-        p4_desc: "A bilingual financial wallet and transfer PWA supporting USSD carrier codes and QR payments.",
-        foot_privacy: "Privacy Policy",
-        foot_terms: "Terms & Conditions",
-        foot_refund: "Refund Policy",
-        foot_contact: "Contact Us",
-        foot_copy: "© 2026 MFVECTOR GROUP. All rights reserved."
+        visual_sub: "Innovative Solutions. Smart Technologies.",
+        d1: "100 Desktop Projects",
+        d2: "AI & Innovation Bank",
+        d3: "Software Tools Library",
+        d4: "8 Specialized Sectors",
+        d5: "100 Digital Add-ons",
+        d6: "Official Store",
+        store_title: "Featured Digital Products & Solutions",
+        store_all: "View All Projects →",
+        st_ready: "Preparing for Launch",
+        st_soon: "Ready in Catalog",
+        st_bank: "Project Bank",
+        p1_desc: "All-in-one desktop productivity environment combining file management, project workflows, and smart quick-launch tools on Windows Desktop.",
+        p2_title: "Desktop Application — Suite",
+        p2_desc: "Dynamically connected to the unified project template and 17 global/local payment methods panel.",
+        p3_title: "AI & Innovation Toolkit",
+        p3_desc: "Scalable software bank hosting 1,000 structured project slots for digital tools and automation workflows.",
+        price_soon: "TBD at Launch",
+        price_catalog: "In Catalog",
+        btn_details: "Details & Payment",
+        btn_view: "Preview Page",
+        btn_browse: "Browse Catalog",
+        c1_t: "About MFVECTOR GROUP",
+        c1_p: "An independent technology group building desktop software, web apps, and digital tools for individuals and businesses across Egypt, MENA, and global markets.",
+        c1_b: "View 5 Project Banks",
+        c2_t: "Global & Local Payments",
+        c2_p: "Unified payment architecture prepared for 17 methods including Paddle, Lemon Squeezy, EasyKash, Paymob, InstaPay, Vodafone Cash, Fawry, and RIZON.",
+        c2_b: "Preview Payment Panel",
+        c3_t: "Support & Legal Policies",
+        c3_p: "Clear Privacy Policy, Terms & Conditions, and Refund Policy for a transparent and secure digital purchasing experience.",
+        c3_b: "Contact Us",
+        f_privacy: "Privacy Policy",
+        f_terms: "Terms & Conditions",
+        f_refund: "Refund Policy"
       }
     };
 
-    const toggleBtn = document.getElementById("langToggle");
-    let currentLang = localStorage.getItem("mfvector_lang") || "ar";
-
-    function applyLang(lang) {
-      currentLang = lang;
-      localStorage.setItem("mfvector_lang", lang);
+    let lang = localStorage.getItem("mfvector_lang") || "ar";
+    function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      toggleBtn.textContent = lang === "ar" ? "EN" : "AR";
-
+      document.getElementById("langToggle").textContent = lang === "ar" ? "EN" : "العربية";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-          el.innerHTML = translations[lang][key];
-        }
+        if (dict[lang] && dict[lang][key]) el.textContent = dict[lang][key];
       });
     }
-
-    toggleBtn.addEventListener("click", () => {
-      applyLang(currentLang === "ar" ? "en" : "ar");
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("mfvector_lang", lang);
+      applyLang();
     });
-
-    applyLang(currentLang);
+    applyLang();
   </script>
 </body>
 </html>
