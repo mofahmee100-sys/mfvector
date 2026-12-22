@@ -6,187 +6,137 @@
   <title>تواصل معنا | MFVECTOR GROUP</title>
   <style>
     :root {
-      --bg: #0a0a0c; --surface: #141418;
-      --gold: #d4af37; --gold-light: #f5e29f; --silver: #c0c4cc;
-      --text: #f3f4f6; --muted: #9ca3af;
-      --b-gold: rgba(212,175,55,0.32); --b-soft: rgba(255,255,255,0.08);
+      --bg-dark: #06070a;
+      --bg-surface: #0e1015;
+      --bg-card: linear-gradient(145deg, rgba(22, 24, 30, 0.96), rgba(10, 11, 15, 0.98));
+      --gold: #d4af37;
+      --gold-bright: #f5d76e;
+      --gold-light: #f5e29f;
+      --silver: #cbd5e1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.14);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top center, rgba(212,175,55,0.08), transparent 45%), var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.65; padding-bottom: 48px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.12), transparent 38%),
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.06), transparent 32%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(10,10,12,0.88); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--b-soft);
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Utility Bar */
+    .utility-bar {
+      background: rgba(5, 6, 8, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
-    .topbar-inner {
-      max-width: 960px; margin: 0 auto; padding: 14px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
     }
-    .brand { color: var(--gold); font-weight: 800; letter-spacing: 1px; text-decoration: none; }
-    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .utility-item { display: inline-flex; align-items: center; gap: 6px; }
+    .utility-item .dot { color: var(--gold); }
+
+    /* Main Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 10, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, #2a2414, #090a0d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+    .brand-text small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      letter-spacing: 1.4px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .pill-btn {
-      background: transparent; color: var(--text);
-      border: 1px solid var(--b-gold); border-radius: 999px;
-      padding: 6px 14px; font-size: 0.84rem; text-decoration: none; cursor: pointer;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--silver);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 32px 18px 0; }
-    h1 { color: var(--gold-light); font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 8px; }
-    .lead { color: var(--silver); margin-bottom: 24px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 22px; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--surface); border: 1px solid var(--b-soft);
-      border-radius: 16px; padding: 20px;
+    .pill-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
     }
-    .card-gold { border-color: var(--b-gold); }
-    .card h2 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-    .card a.action {
-      display: inline-block; color: #0a0a0c;
-      background: linear-gradient(135deg, var(--gold), #b88c1e);
-      padding: 9px 18px; border-radius: 10px; text-decoration: none;
-      font-weight: 700; font-size: 0.9rem;
+    .lang-btn {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      font-weight: 700;
     }
-    .links-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .links-row a { color: var(--gold-light); text-decoration: none; font-size: 0.88rem; border: 1px solid var(--b-soft); padding: 6px 12px; border-radius: 8px; }
-    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 40px; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand">MFVECTOR GROUP</a>
-      <div class="nav-actions">
-        <a href="projects.html" class="pill-btn" id="navProjects">المشاريع</a>
-        <a href="index.html" class="pill-btn" id="navHome">الرئيسية</a>
-        <button class="pill-btn" id="langToggle" type="button">EN</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <h1 id="pageTitle"></h1>
-    <p class="lead" id="pageLead"></p>
-
-    <div class="grid">
-      <div class="card card-gold">
-        <h2 id="emailTitle"></h2>
-        <p id="emailDesc"></p>
-        <a href="#" class="action" id="emailBtn"></a>
-      </div>
-
-      <div class="card card-gold">
-        <h2 id="waTitle"></h2>
-        <p id="waDesc"></p>
-        <a href="#" target="_blank" rel="noopener" class="action" id="waBtn"></a>
-      </div>
-
-      <div class="card">
-        <h2 id="hoursTitle"></h2>
-        <p id="hoursDesc"></p>
-      </div>
-
-      <div class="card">
-        <h2 id="legalTitle"></h2>
-        <p id="legalDesc"></p>
-        <div class="links-row">
-          <a href="privacy.html" id="lnkPrivacy"></a>
-          <a href="terms.html" id="lnkTerms"></a>
-          <a href="refund.html" id="lnkRefund"></a>
-        </div>
-      </div>
-    </div>
-
-    <footer>MFVECTOR GROUP — OWN THE TECH</footer>
-  </main>
-
-  <script>
-    // ======= عدّل بيانات التواصل الفعلية هنا فقط =======
-    const CONTACT_INFO = {
-      email: "support@mfvector.com",
-      whatsappNumber: "201000000000" // رقم واتساب بصيغة دولية بدون + أو مسافات
-    };
-    // ==================================================
-
-    const I18N = {
-      ar: {
-        navProjects: "المشاريع", navHome: "الرئيسية", toggle: "EN",
-        title: "تواصل مع MFVECTOR GROUP",
-        lead: "للاستفسار عن المنتجات الرقمية، الطلبات المسبقة، الدعم الفني، أو الشراكات التجارية.",
-        emailTitle: "البريد الإلكتروني الرسمي",
-        emailDesc: `راسلنا مباشرةً عبر: ${CONTACT_INFO.email}`,
-        emailBtn: "إرسال بريد إلكتروني",
-        waTitle: "واتساب الدعم والمبيعات",
-        waDesc: `تواصل سريع عبر واتساب: +${CONTACT_INFO.whatsappNumber}`,
-        waBtn: "محادثة واتساب",
-        hoursTitle: "أوقات الاستجابة",
-        hoursDesc: "نرد على رسائل الدعم والاستفسارات عادةً خلال 24 ساعة عمل.",
-        legalTitle: "السياسات والوثائق القانونية",
-        legalDesc: "اطّلع على سياسات الخصوصية والشروط والاسترداد قبل الشراء.",
-        privacy: "الخصوصية", terms: "الشروط والأحكام", refund: "سياسة الاسترداد"
-      },
-      en: {
-        navProjects: "Projects", navHome: "Home", toggle: "AR",
-        title: "Contact MFVECTOR GROUP",
-        lead: "For digital product inquiries, pre-orders, technical support, or business partnerships.",
-        emailTitle: "Official Email",
-        emailDesc: `Email us directly at: ${CONTACT_INFO.email}`,
-        emailBtn: "Send Email",
-        waTitle: "WhatsApp Support & Sales",
-        waDesc: `Quick contact via WhatsApp: +${CONTACT_INFO.whatsappNumber}`,
-        waBtn: "Open WhatsApp",
-        hoursTitle: "Response Time",
-        hoursDesc: "We typically respond to support and inquiries within 24 business hours.",
-        legalTitle: "Legal Policies",
-        legalDesc: "Review our Privacy Policy, Terms, and Refund Policy before purchasing.",
-        privacy: "Privacy", terms: "Terms", refund: "Refund Policy"
-      }
-    };
-
-    let lang = localStorage.getItem("mfvector_lang") || "ar";
-    function render() {
-      const t = I18N[lang], isAr = lang === "ar";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = isAr ? "rtl" : "ltr";
-      document.title = `${t.title} | MFVECTOR GROUP`;
-
-      document.getElementById("navProjects").textContent = t.navProjects;
-      document.getElementById("navHome").textContent = t.navHome;
-      document.getElementById("langToggle").textContent = t.toggle;
-      document.getElementById("pageTitle").textContent = t.title;
-      document.getElementById("pageLead").textContent = t.lead;
-      document.getElementById("emailTitle").textContent = t.emailTitle;
-      document.getElementById("emailDesc").textContent = t.emailDesc;
-      const eBtn = document.getElementById("emailBtn");
-      eBtn.textContent = t.emailBtn;
-      eBtn.href = `mailto:${CONTACT_INFO.email}`;
-
-      document.getElementById("waTitle").textContent = t.waTitle;
-      document.getElementById("waDesc").textContent = t.waDesc;
-      const wBtn = document.getElementById("waBtn");
-      wBtn.textContent = t.waBtn;
-      wBtn.href = `https://wa.me/${CONTACT_INFO.whatsappNumber}`;
-
-      document.getElementById("hoursTitle").textContent = t.hoursTitle;
-      document.getElementById("hoursDesc").textContent = t.hoursDesc;
-      document.getElementById("legalTitle").textContent = t.legalTitle;
-      document.getElementById("legalDesc").textContent = t.legalDesc;
-      document.getElementById("lnkPrivacy").textContent = t.privacy;
-      document.getElementById("lnkTerms").textContent = t.terms;
-      document.getElementById("lnkRefund").textContent = t.refund;
+    /* Main Content */
+    main.page-wrap {
+      padding: 38px 18px 20px;
     }
-    document.getElementById("langToggle").addEventListener("click", () => {
-      lang = lang === "ar" ? "en" : "ar";
-      localStorage.setItem("mfvector_lang", lang);
-      render();
-    });
-    render();
-  </script>
-</body>
-</html>
+    .content-box {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .page
