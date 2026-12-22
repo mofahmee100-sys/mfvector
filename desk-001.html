@@ -563,9 +563,11 @@
 
       const previewBox = document.getElementById("previewBox");
       if (PROJECT.previewImage) {
-        previewBox.innerHTML = `<img src="${PROJECT.previewImage}" alt="${PROJECT.
+      previewBox.innerHTML = `<img src="${PROJECT.previewImage}" alt="${PROJECT.titleEn}" />`;
+
       } else {
-        previewBox.innerHTML = `<div class="preview-title">${t.previewTitle}</div><div class="preview-note">${t.previewNote}</div>`;
+      previewBox.innerHTML = `<div class="preview-title">${t.previewTitle}</div><div class="preview-note">${t.previewNote}</div>`;
+
       }
       document.getElementById("thumb1").textContent = `${t.thumb} 1`;
       document.getElementById("thumb2").textContent = `${t.thumb} 2`;
