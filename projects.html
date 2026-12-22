@@ -20,7 +20,6 @@
       --border-soft: rgba(255, 255, 255, 0.08);
       --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.14);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
@@ -33,11 +32,9 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
-
     a { color: inherit; text-decoration: none; }
     .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 18px; }
 
-    /* Top Utility Bar */
     .utility-bar {
       background: rgba(5, 6, 8, 0.96);
       border-bottom: 1px solid var(--border-soft);
@@ -45,288 +42,151 @@
       color: var(--text-muted);
     }
     .utility-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; padding: 8px 0;
     }
     .utility-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .utility-item { display: inline-flex; align-items: center; gap: 6px; }
     .utility-item .dot { color: var(--gold); }
 
-    /* Main Header */
     header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       background: rgba(9, 10, 14, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
     }
     .nav-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px; padding: 12px 0;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       border: 2px solid var(--gold);
       background: radial-gradient(circle at 30% 30%, #2a2414, #090a0d);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.9rem;
-      color: var(--gold-bright);
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.9rem; color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25); flex-shrink: 0;
     }
-    .brand-text strong {
-      display: block;
-      font-size: 1rem;
-      letter-spacing: 1px;
-      color: var(--text-main);
-    }
-    .brand-text small {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--gold-light);
-      letter-spacing: 1.4px;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-text strong { display: block; font-size: 1rem; letter-spacing: 1px; }
+    .brand-text small { display: block; font-size: 0.68rem; color: var(--gold-light); letter-spacing: 1.4px; }
+    nav.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border: 1px solid var(--border-gold);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--silver);
-      cursor: pointer;
-      transition: 0.2s ease;
+      padding: 7px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid var(--border-gold); background: rgba(255, 255, 255, 0.03);
+      color: var(--silver); cursor: pointer; transition: 0.2s ease;
     }
-    .btn:hover {
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--gold-light);
-    }
+    .btn:hover { background: rgba(212, 175, 55, 0.14); color: var(--gold-light); }
     .btn.active {
       background: linear-gradient(135deg, #f5d76e, #d4af37, #b8911f);
-      color: #0b0b0d;
-      border-color: var(--gold-bright);
-      box-shadow: var(--shadow-gold);
+      color: #0b0b0d; border-color: var(--gold-bright); box-shadow: var(--shadow-gold);
     }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .lang-btn {
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .lang-btn { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
 
-    /* Page Hero Header */
     main.container { padding-top: 32px; padding-bottom: 24px; }
     .header {
-      text-align: center;
-      margin-bottom: 28px;
-      padding: 28px 20px;
-      border-radius: 20px;
-      border: 1px solid var(--border-gold);
-      background:
-        radial-gradient(circle at center, rgba(212, 175, 55, 0.12), rgba(14, 16, 21, 0.96) 72%);
+      text-align: center; margin-bottom: 24px; padding: 28px 20px;
+      border-radius: 20px; border: 1px solid var(--border-gold);
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.12), rgba(14, 16, 21, 0.96) 72%);
       box-shadow: var(--shadow-gold);
     }
     .header h1 {
-      font-size: clamp(1.5rem, 4.5vw, 2.3rem);
-      font-weight: 900;
-      margin-bottom: 8px;
+      font-size: clamp(1.5rem, 4.5vw, 2.3rem); font-weight: 900; margin-bottom: 8px;
       background: linear-gradient(90deg, #ffffff 10%, var(--gold-bright) 55%, #ffffff 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .header p { color: var(--silver); font-size: 0.94rem; }
 
-    /* Stats */
     .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px; margin-bottom: 20px;
     }
     .stat {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 16px 12px;
-      text-align: center;
-      transition: 0.2s ease;
+      background: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: 16px; padding: 14px 10px; text-align: center; transition: 0.2s ease;
     }
     .stat:hover { border-color: var(--border-gold); }
-    .stat strong {
-      display: block;
-      color: var(--gold-bright);
-      font-size: 1.45rem;
-      font-weight: 900;
-    }
-    .stat span { font-size: 0.8rem; color: var(--silver); }
+    .stat strong { display: block; color: var(--gold-bright); font-size: 1.38rem; font-weight: 900; }
+    .stat span { font-size: 0.78rem; color: var(--silver); }
 
-    /* Controls */
     .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(14, 16, 21, 0.88);
-      border: 1px solid var(--border-soft);
+      display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px;
+      padding: 18px; border-radius: 18px;
+      background: rgba(14, 16, 21, 0.88); border: 1px solid var(--border-soft);
     }
     .search {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border-gold);
-      background: #090b0f;
-      color: var(--text-main);
-      font-size: 0.94rem;
-      outline: none;
+      width: 100%; padding: 12px 18px; border-radius: 12px;
+      border: 1px solid var(--border-gold); background: #090b0f;
+      color: var(--text-main); font-size: 0.94rem; outline: none;
     }
-    .search:focus {
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
-    }
+    .search:focus { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* Cards Grid */
+    .note-box {
+      margin-bottom: 18px; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid var(--border-gold); background: rgba(212, 175, 55, 0.06);
+      font-size: 0.82rem; color: var(--gold-light);
+    }
+
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px;
     }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: 0.22s ease;
+      background: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column;
+      gap: 8px; transition: 0.22s ease;
     }
-    .card:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-2px);
-    }
-    .card.ready {
-      border-color: var(--border-gold);
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.08);
-    }
+    .card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+    .card.ready { border-color: var(--border-gold); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.08); }
     .code {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      letter-spacing: 0.8px;
-      direction: ltr;
-      display: inline-block;
-      align-self: flex-start;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 55, 0.08);
+      font-size: 0.72rem; font-weight: 800; color: var(--gold-light); letter-spacing: 0.8px;
+      direction: ltr; display: inline-block; align-self: flex-start;
+      padding: 2px 10px; border-radius: 999px;
+      border: 1px solid var(--border-gold); background: rgba(212, 175, 55, 0.08);
     }
     .title { font-size: 0.98rem; font-weight: 800; color: var(--text-main); }
     .desc { font-size: 0.82rem; color: var(--text-muted); }
     .meta {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      gap: 8px;
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-soft);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; gap: 8px;
     }
     .badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      color: var(--silver);
+      padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border-soft); color: var(--silver);
     }
     .badge.done {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
-      color: var(--gold-light);
-      font-weight: 700;
+      border-color: var(--gold); background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light); font-weight: 700;
     }
-    .card a {
+    .card a.open-btn {
       background: linear-gradient(135deg, #f5d76e, #d4af37);
-      color: #0b0b0d;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.75rem;
+      color: #0b0b0d; padding: 4px 12px; border-radius: 999px;
+      font-weight: 800; font-size: 0.74rem;
     }
 
-    /* Pager */
     .pager {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-top: 28px;
-      flex-wrap: wrap;
+      display: flex; justify-content: center; align-items: center;
+      gap: 12px; margin-top: 28px; flex-wrap: wrap;
     }
     .page-info { font-size: 0.86rem; color: var(--silver); }
 
-    /* Footer */
     footer.site-footer {
-      margin-top: 48px;
-      background: #040507;
-      border-top: 1px solid var(--border-gold);
-      padding: 24px 0 20px;
-      color: var(--text-muted);
-      font-size: 0.84rem;
+      margin-top: 48px; background: #040507; border-top: 1px solid var(--border-gold);
+      padding: 24px 0 20px; color: var(--text-muted); font-size: 0.84rem;
     }
     .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px;
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
     .footer-links a:hover { color: var(--gold-light); }
     .footer-copy {
-      width: 100%;
-      text-align: center;
-      padding-top: 14px;
-      margin-top: 10px;
-      border-top: 1px solid var(--border-soft);
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      color: var(--silver);
-    }
-
-    @media (max-width: 560px) {
-      .nav-inner, .utility-inner { justify-content: center; }
-      .header { padding: 20px 14px; }
+      width: 100%; text-align: center; padding-top: 14px; margin-top: 10px;
+      border-top: 1px solid var(--border-soft); font-size: 0.78rem;
+      letter-spacing: 1px; color: var(--silver);
     }
   </style>
 </head>
@@ -338,7 +198,7 @@
         <a href="contact.html" class="utility-item"><span class="dot">✉</span> support@mfvector.com</a>
       </div>
       <div class="utility-group">
-        <span class="utility-item">1,480 Slots • DEC-006</span>
+        <span class="utility-item">1,480 Slots + Core & Top 30 • DEC-006</span>
       </div>
     </div>
   </div>
@@ -352,25 +212,29 @@
           <small>OWN THE TECH</small>
         </div>
       </a>
-      <div class="nav-actions">
+      <nav class="nav-actions">
         <a href="index.html" class="btn" id="homeBtn">الرئيسية</a>
         <a href="index.html#store" class="btn" id="storeBtn">المتجر</a>
         <a href="projects.html" class="btn active" id="projBtn">المشاريع</a>
         <button id="langToggle" class="btn lang-btn" type="button">EN</button>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main class="container">
     <div class="header">
       <h1 id="pageTitle">مكتبة المشاريع والابتكارات (1,480 خانة)</h1>
-      <p id="pageSub">السجل المرجعي الدائم (DEC-006) — كل خانة مخصصة ومحجوزة لإضافة المشروع فور جاهزيته</p>
+      <p id="pageSub">المرجع المؤسسي المحدّث (22 ديسمبر 2026) — يضم بنك Desktop 100 كاملًا، أفضل 30 فكرة، المحركات الاستراتيجية، وخانات الـ 1,480</p>
     </div>
 
     <div class="stats" id="stats"></div>
 
+    <div class="note-box" id="noteBox">
+      📌 إجمالي تكلفة MVP لقائمة أفضل 30 منتجًا (تقدير دراسة سابق غير مدقق): <strong>2.53 – 4.675 مليون جنيه مصري</strong> • محاكاة الإيرادات الشهرية للمحفظة: <strong>15 ألف – 750 ألف جنيه</strong>.
+    </div>
+
     <div class="controls">
-      <input type="text" id="searchInput" class="search" placeholder="ابحث بالكود (مثال: IP-0001 أو DESK-015) أو اسم المشروع..." />
+      <input type="text" id="searchInput" class="search" placeholder="ابحث بالكود (مثال: DESK-001 أو TOP-01 أو IP-0551) أو اسم المشروع..." />
       <div class="filters" id="filters"></div>
     </div>
 
@@ -394,77 +258,293 @@
   </footer>
 
   <script>
-    const FILLED_PROJECTS = {
-      "DESK-001": { ar: "MF NEXUS OS", en: "MF NEXUS OS", descAr: "بيئة تشغيل موحدة تجمع التطبيقات والملفات والأجهزة والخدمات والمستخدمين.", descEn: "Unified operating environment combining apps, files, devices, services, and users.", url: "desk-001.html", status: "ready" },
-      "DESK-002": { ar: "MF DESKTOP UNIVERSE", en: "MF DESKTOP UNIVERSE", descAr: "سطح مكتب قابل للتخصيص ومساحات عمل وشاشات افتراضية.", descEn: "Customizable desktop with workspaces and virtual screens.", url: "", status: "ready" },
-      "DESK-003": { ar: "MF COMMAND CENTER", en: "MF COMMAND CENTER", descAr: "مركز تحكم بالكمبيوتر والعمليات والأجهزة والاتصال والتخزين والطاقة.", descEn: "Control center for computer, processes, devices, connectivity, storage, and power.", url: "", status: "ready" },
-      "DESK-004": { ar: "MF MULTIWORK", en: "MF MULTIWORK", descAr: "عدة بيئات عمل مستقلة على جهاز واحد.", descEn: "Multiple independent work environments on a single device.", url: "", status: "ready" },
-      "DESK-005": { ar: "MF APP UNIVERSE", en: "MF APP UNIVERSE", descAr: "مكتبة موحدة لإدارة وتشغيل التطبيقات.", descEn: "Unified library for managing and launching applications.", url: "", status: "ready" },
-      "DESK-006": { ar: "MF WINDOW MATRIX", en: "MF WINDOW MATRIX", descAr: "إدارة النوافذ والشاشات وحفظ التخطيطات والجلسات.", descEn: "Window and screen management with saved layouts and sessions.", url: "", status: "ready" },
-      "DESK-007": { ar: "MF UNIVERSAL SEARCH", en: "MF UNIVERSAL SEARCH", descAr: "بحث شامل دلالي داخل الكمبيوتر.", descEn: "Comprehensive semantic search across the computer.", url: "", status: "ready" },
-      "DESK-008": { ar: "MF QUICK ACTIONS", en: "MF QUICK ACTIONS", descAr: "إجراءات وأوامر مختصرة قابلة للبرمجة.", descEn: "Programmable quick actions and shortcuts.", url: "", status: "ready" },
-      "DESK-009": { ar: "MF SESSION MASTER", en: "MF SESSION MASTER", descAr: "حفظ واستعادة جلسات العمل وحالتها.", descEn: "Save and restore work sessions and their states.", url: "", status: "ready" },
-      "DESK-010": { ar: "MF UNIVERSAL INTERFACE", en: "MF UNIVERSAL INTERFACE", descAr: "تفاعل موحد بالماوس ولوحة المفاتيح والصوت واللمس.", descEn: "Unified interaction via mouse, keyboard, voice, and touch.", url: "", status: "ready" },
-      "DESK-011": { ar: "MF KNOWLEDGE UNIVERSE", en: "MF KNOWLEDGE UNIVERSE", descAr: "قاعدة معرفة مترابطة.", descEn: "Interconnected knowledge base.", url: "", status: "ready" },
-      "DESK-012": { ar: "MF MEMORY DESKTOP", en: "MF MEMORY DESKTOP", descAr: "ذاكرة مستمرة اختيارية لنشاط المستخدم وسياق العمل.", descEn: "Optional persistent memory for user activity and work context.", url: "", status: "ready" },
-      "DESK-013": { ar: "MF CONTEXT ENGINE", en: "MF CONTEXT ENGINE", descAr: "فهم سياق المستخدم والملفات والمهام.", descEn: "Understanding user context, files, and tasks.", url: "", status: "ready" },
-      "DESK-014": { ar: "MF IDEA FACTORY", en: "MF IDEA FACTORY", descAr: "تحويل الأفكار إلى مشروعات وخطط.", descEn: "Transforming ideas into projects and plans.", url: "", status: "ready" },
-      "DESK-015": { ar: "MF DECISION ENGINE", en: "MF DECISION ENGINE", descAr: "تحليل البدائل والمخاطر والتكاليف والسيناريوهات.", descEn: "Analyzing alternatives, risks, costs, and scenarios.", url: "", status: "ready" },
-      "DESK-016": { ar: "MF DOCUMENT INTELLIGENCE", en: "MF DOCUMENT INTELLIGENCE", descAr: "فهم المستندات واستخراج وتلخيص وتصنيف ومقارنة المحتوى.", descEn: "Document understanding, extraction, summarization, classification, and comparison.", url: "", status: "ready" },
-      "DESK-017": { ar: "MF PERSONAL KNOWLEDGE MAP", en: "MF PERSONAL KNOWLEDGE MAP", descAr: "خريطة بصرية للمعرفة والعلاقات.", descEn: "Visual map of knowledge and relationships.", url: "", status: "ready" },
-      "DESK-018": { ar: "MF LEARNING MEMORY", en: "MF LEARNING MEMORY", descAr: "سجل تعليمي ومتابعة التقدم والمراجعة.", descEn: "Learning log with progress tracking and review.", url: "", status: "ready" },
-      "DESK-019": { ar: "MF DIGITAL HISTORY", en: "MF DIGITAL HISTORY", descAr: "أرشيف زمني للأنشطة والملفات والتغييرات.", descEn: "Chronological archive of activities, files, and changes.", url: "", status: "ready" },
-      "DESK-020": { ar: "MF OMNI SEARCH", en: "MF OMNI SEARCH", descAr: "بحث موحد في مصادر محلية ومتصلة بإذن المستخدم.", descEn: "Unified search across local and connected sources with user permission.", url: "", status: "ready" },
-      "DESK-021": { ar: "MF FILEVERSE", en: "MF FILEVERSE", descAr: "إدارة ذكية للملفات وعلاقاتها والتكرار.", descEn: "Smart management of files, relationships, and duplicates.", url: "", status: "ready" },
-      "DESK-022": { ar: "MF STORAGE UNIVERSE", en: "MF STORAGE UNIVERSE", descAr: "إدارة NVMe وSSD وHDD وUSB والتخزين الشبكي والخارجي.", descEn: "Managing NVMe, SSD, HDD, USB, network, and external storage.", url: "", status: "ready" },
-      "DESK-023": { ar: "MF DATA FLOW", en: "MF DATA FLOW", descAr: "تنظيم تدفق البيانات بين البرامج والأجهزة.", descEn: "Organizing data flow between software and devices.", url: "", status: "ready" },
-      "DESK-024": { ar: "MF FILE RECOVERY X", en: "MF FILE RECOVERY X", descAr: "استعادة الملفات والإصدارات والبيانات.", descEn: "File, version, and data recovery.", url: "", status: "ready" },
-      "DESK-025": { ar: "MF SMART ARCHIVE", en: "MF SMART ARCHIVE", descAr: "أرشيف ذكي وفهرسة وقواعد احتفاظ وصلاحيات.", descEn: "Smart archive with indexing, retention rules, and permissions.", url: "", status: "ready" },
-      "DESK-026": { ar: "MF DATA CLEANER", en: "MF DATA CLEANER", descAr: "اكتشاف المكرر وغير الضروري وتنظيفه بعد تأكيد.", descEn: "Detecting duplicates and unnecessary files with confirmation before cleanup.", url: "", status: "ready" },
-      "DESK-027": { ar: "MF UNIVERSAL FORMAT", en: "MF UNIVERSAL FORMAT", descAr: "تحويل وإدارة صيغ الملفات.", descEn: "Converting and managing file formats.", url: "", status: "ready" },
-      "DESK-028": { ar: "MF FILE RELATIONSHIP", en: "MF FILE RELATIONSHIP", descAr: "اكتشاف وربط علاقات الملفات بالمشروعات والمصادر.", descEn: "Discovering and linking file relationships to projects and sources.", url: "", status: "ready" },
-      "DESK-029": { ar: "MF STORAGE INTELLIGENCE", en: "MF STORAGE INTELLIGENCE", descAr: "تحليل التخزين والتنبؤ بالاحتياجات.", descEn: "Storage analysis and capacity forecasting.", url: "", status: "ready" },
-      "DESK-030": { ar: "MF PRIVATE CLOUD DESKTOP", en: "MF PRIVATE CLOUD DESKTOP", descAr: "سحابة خاصة ومزامنة بين الأجهزة.", descEn: "Private cloud and cross-device synchronization.", url: "", status: "ready" },
-      "DESK-031": { ar: "MF AUTOPILOT", en: "MF AUTOPILOT", descAr: "أتمتة أعمال الكمبيوتر اليومية.", descEn: "Automation of daily computer tasks.", url: "", status: "ready" },
-      "DESK-032": { ar: "MF WORKFLOW STUDIO", en: "MF WORKFLOW STUDIO", descAr: "تصميم مسارات عمل مرئية دون برمجة.", descEn: "No-code visual workflow designer.", url: "", status: "ready" },
-      "DESK-033": { ar: "MF TASK INTELLIGENCE", en: "MF TASK INTELLIGENCE", descAr: "إدارة مهام حسب الأولوية والسياق.", descEn: "Priority and context-aware task management.", url: "", status: "ready" },
-      "DESK-034": { ar: "MF ACTION RECORDER", en: "MF ACTION RECORDER", descAr: "تسجيل إجراءات المستخدم وإعادة تشغيلها مع شروط.", descEn: "Recording and replaying user actions with conditions.", url: "", status: "ready" },
-      "DESK-035": { ar: "MF EVENT ENGINE", en: "MF EVENT ENGINE", descAr: "تشغيل إجراءات بناءً على أحداث الكمبيوتر.", descEn: "Triggering actions based on computer events.", url: "", status: "ready" },
-      "DESK-036": { ar: "MF SMART SCHEDULER", en: "MF SMART SCHEDULER", descAr: "جدولة الأعمال وفق الوقت والموارد.", descEn: "Scheduling tasks according to time and resources.", url: "", status: "ready" },
-      "DESK-037": { ar: "MF PROCESS BUILDER", en: "MF PROCESS BUILDER", descAr: "بناء عمليات تشغيل للأفراد والشركات.", descEn: "Building operational processes for individuals and businesses.", url: "", status: "ready" },
-      "DESK-038": { ar: "MF REMOTE CONTROL HUB", en: "MF REMOTE CONTROL HUB", descAr: "إدارة أجهزة الكمبيوتر عن بعد بأمان وصلاحيات.", descEn: "Secure, permission-based remote computer management.", url: "", status: "ready" },
-      "DESK-039": { ar: "MF DEVICE SYNC", en: "MF DEVICE SYNC", descAr: "مزامنة بيئات العمل والإعدادات والملفات.", descEn: "Synchronizing workspaces, settings, and files.", url: "", status: "ready" },
-      "DESK-040": { ar: "MF AUTONOMOUS WORKER", en: "MF AUTONOMOUS WORKER", descAr: "وكلاء رقميون ينفذون مهامًا بصلاحيات وموافقة للعمليات الحساسة.", descEn: "Digital agents executing tasks with permissions and approval for sensitive operations.", url: "", status: "ready" },
-      "DESK-041": { ar: "MF CREATOR HUB", en: "MF CREATOR HUB", descAr: "استوديو شامل للإنتاج الإبداعي.", descEn: "All-in-one studio for creative production.", url: "", status: "ready" },
-      "DESK-042": { ar: "MF DESIGN MATRIX", en: "MF DESIGN MATRIX", descAr: "منصة تصميم متعددة الاستخدامات.", descEn: "Versatile multi-purpose design platform.", url: "", status: "ready" },
-      "DESK-043": { ar: "MF 3D UNIVERSE", en: "MF 3D UNIVERSE", descAr: "بيئة عمل ثلاثية الأبعاد.", descEn: "3D working environment.", url: "", status: "ready" },
-      "DESK-044": { ar: "MF MOTION LAB", en: "MF MOTION LAB", descAr: "الرسوم المتحركة والمؤثرات.", descEn: "Animation and visual effects lab.", url: "", status: "ready" },
-      "DESK-045": { ar: "MF VIDEO FACTORY", en: "MF VIDEO FACTORY", descAr: "إنتاج وتحرير الفيديو.", descEn: "Video production and editing.", url: "", status: "ready" },
-      "DESK-046": { ar: "MF AUDIO UNIVERSE", en: "MF AUDIO UNIVERSE", descAr: "استوديو صوت رقمي.", descEn: "Digital audio studio.", url: "", status: "ready" },
-      "DESK-047": { ar: "MF IMAGE INTELLIGENCE", en: "MF IMAGE INTELLIGENCE", descAr: "فهم الصور وتنظيمها وتحسينها.", descEn: "Image understanding, organization, and enhancement.", url: "", status: "ready" },
-      "DESK-048": { ar: "MF STORY WORLD", en: "MF STORY WORLD", descAr: "إدارة القصص والشخصيات والأحداث والسيناريوهات.", descEn: "Managing stories, characters, events, and scripts.", url: "", status: "ready" },
-      "DESK-049": { ar: "MF PRESENTATION X", en: "MF PRESENTATION X", descAr: "عروض تقديمية تفاعلية.", descEn: "Interactive presentations.", url: "", status: "ready" },
-      "DESK-050": { ar: "MF ASSET STUDIO", en: "MF ASSET STUDIO", descAr: "إدارة الأصول الإبداعية والتراخيص والإصدارات.", descEn: "Managing creative assets, licenses, and versions.", url: "", status: "ready" },
-      "DESK-051": { ar: "MF APP FORGE", en: "MF APP FORGE", descAr: "إنشاء تطبيقات وبرامج الكمبيوتر والهواتف.", descEn: "Building desktop and mobile applications.", url: "", status: "ready" },
-      "DESK-052": { ar: "MF CODE UNIVERSE", en: "MF CODE UNIVERSE", descAr: "بيئة تطوير متعددة اللغات.", descEn: "Multi-language development environment.", url: "", status: "ready" },
-      "DESK-053": { ar: "MF API CONNECT", en: "MF API CONNECT", descAr: "إنشاء وإدارة وربط واجهات API.", descEn: "Creating, managing, and connecting APIs.", url: "", status: "ready" },
-      "DESK-054": { ar: "MF DATABASE UNIVERSE", en: "MF DATABASE UNIVERSE", descAr: "إدارة قواعد البيانات.", descEn: "Database management.", url: "", status: "ready" },
-      "DESK-055": { ar: "MF SYSTEM BUILDER", en: "MF SYSTEM BUILDER", descAr: "بناء أنظمة إدارية وبرامج داخلية.", descEn: "Building administrative systems and internal software.", url: "", status: "ready" },
-      "DESK-056": { ar: "MF TEST MATRIX", en: "MF TEST MATRIX", descAr: "اختبار البرامج والأداء والتوافق.", descEn: "Software, performance, and compatibility testing.", url: "", status: "ready" },
-      "DESK-057": { ar: "MF ENGINEERING LAB", en: "MF ENGINEERING LAB", descAr: "إدارة مشروعات هندسية وملفات CAD ونماذج ومستندات.", descEn: "Managing engineering projects, CAD files, models, and documents.", url: "", status: "ready" },
-      "DESK-058": { ar: "MF SIMULATION X", en: "MF SIMULATION X", descAr: "إدارة وتشغيل مشروعات المحاكاة.", descEn: "Managing and running simulation projects.", url: "", status: "ready" },
-      "DESK-059": { ar: "MF HARDWARE LAB", en: "MF HARDWARE LAB", descAr: "فحص وتحليل مكونات الكمبيوتر والتوافق.", descEn: "Inspecting and analyzing PC hardware and compatibility.", url: "", status: "ready" },
-      "DESK-060": { ar: "MF TECH INVENTOR", en: "MF TECH INVENTOR", descAr: "تطوير واختبار وتوثيق الابتكارات التقنية.", descEn: "Developing, testing, and documenting technical innovations.", url: "", status: "ready" },
-      "DESK-061": { ar: "MF BUSINESS OS", en: "MF BUSINESS OS", descAr: "نظام مركزي لإدارة المؤسسة.", descEn: "Central enterprise management system.", url: "", status: "ready" },
-      "DESK-062": { ar: "MF FINANCE PRO", en: "MF FINANCE PRO", descAr: "الإدارة المالية والمحاسبية.", descEn: "Financial and accounting management.", url: "", status: "ready" },
-      "DESK-063": { ar: "MF INVENTORY X", en: "MF INVENTORY X", descAr: "إدارة المخازن والمخزون.", descEn: "Warehouse and inventory management.", url: "", status: "ready" },
-      "DESK-064": { ar: "MF SALES UNIVERSE", en: "MF SALES UNIVERSE", descAr: "إدارة المبيعات والعملاء والطلبات.", descEn: "Sales, customer, and order management.", url: "", status: "ready" },
-      "DESK-065": { ar: "MF HUMAN CAPITAL", en: "MF HUMAN CAPITAL", descAr: "إدارة الموارد البشرية.", descEn: "Human resources management.", url: "", status: "ready" },
-      "DESK-066": { ar: "MF CUSTOMER UNIVERSE", en: "MF CUSTOMER UNIVERSE", descAr: "إدارة علاقات العملاء.", descEn: "Customer relationship management (CRM).", url: "", status: "ready" },
-      "DESK-067": { ar: "MF PROCUREMENT X", en: "MF PROCUREMENT X", descAr: "إدارة المشتريات والموردين.", descEn: "Procurement and supplier management.", url: "", status: "ready" },
-      "DESK-068": { ar: "MF BUSINESS ANALYST", en: "MF BUSINESS ANALYST", descAr: "تحليل أداء المؤسسات.", descEn: "Enterprise performance analytics.", url: "", status: "ready" },
-      "DESK-069": { ar: "MF CONTRACT MANAGER", en: "MF CONTRACT MANAGER", descAr: "إدارة العقود والاتفاقيات.", descEn: "Contracts and agreements management.", url: "", status: "ready" },
-      "DESK-070": { ar: "MF BRANCH NETWORK", en: "MF BRANCH NETWORK", descAr: "إدارة الشركات متعددة الفروع.", descEn: "Multi-branch company management.", url: "", status: "ready" },
-      "DESK-071": { ar: "MF LEARNING OS", en: "MF LEARNING OS", descAr: "بيئة تعلم متكاملة.", descEn: "Integrated learning environment.", url: "", status: "ready" },
-      "DESK-072": { ar: "MF LANGUAGE STUDIO", en: "MF LANGUAGE STUDIO", descAr: "تعلم اللغات والترجمة والمحادثة.", descEn: "Language learning, translation, and conversation.", url: "", status: "ready" },
-      "DESK-073": { ar: "MF RESEARCH LAB", en: "MF RESEARCH LAB", descAr: "إدارة البحث العلمي والمراجع والتجارب.", descEn: "Managing scientific research, references, and experiments.", url: "", status: "ready
+    const CORE_DATA = [
+      ["CORE-01", "MF CORE", "النواة المشتركة للحسابات والصلاحيات والتراخيص والفواتير والمزامنة والأمن وAPI.", "Shared core for accounts, permissions, licensing, billing, sync, security, and APIs.", "مقترح للتوحيد", "Proposed"],
+      ["CORE-02", "MF AI", "مساعد شخصي محلي على Windows بنمط Local First + Cloud Optional.", "Local-first Windows AI personal assistant with optional cloud.", "معتمد كتوجه", "Approved"],
+      ["CORE-03", "MF OMNIFLOW", "منصة ذكاء محلية متعددة الأجهزة تشمل TIME MACHINE وCOMPUTING POOL وAI SOCIETY وMF GUARD.", "Offline-first multi-device AI platform with named orchestration modules.", "معتمد كتوجه", "Approved"],
+      ["CORE-04", "MF OMNIMEM ENGINE", "محرك ذاكرة وتخزين موحد ومساحات عمل افتراضية واستكمال الحسابات (Checkpoint/Resume).", "Unified memory/storage engine with virtual infinite workspace and checkpoint/resume.", "معتمد", "Approved"],
+      ["CORE-05", "MF COMPACT AI ENGINE", "محرك بحث وتطوير لضغط وتحسين النماذج المحلية (16 تقنية بحثية).", "R&D engine for local AI model compression and optimization (16 techniques).", "توجه بحثي", "R&D"],
+      ["CORE-06", "MF MAXMODEL ENGINE", "تشغيل أكبر نموذج ممكن حسب العتاد (VRAM/RAM/NVMe).", "Adaptive engine to run the largest possible model across VRAM/RAM/NVMe.", "بحث وتطوير", "R&D"],
+      ["CORE-07", "MF Manager", "نظام إدارة مكتبي لـ Windows (المخازن، الصيدلية، المرضى، الأرشيف، الإجازات، Word/PDF/Excel).", "Windows desktop management suite for inventory, pharmacy, patients, archive, and HR.", "مواصفات محفوظة", "Saved"],
+      ["CORE-08", "MF NEXORA", "منتج شامل متعدد الاستخدامات أونلاين وأوفلاين مع ذكاء اصطناعي متقدم.", "All-in-one online/offline product with advanced AI and standalone features.", "معتمد مبدئيًا", "Initial"],
+      ["CORE-09", "MF HEALTH", "مشروع طبي مستقل يشمل التقاط وأرشفة التحاليل والأشعة.", "Standalone medical project with lab and scan capture/archiving.", "مستقل", "Standalone"],
+      ["CORE-10", "MF ENTERTAINMENT", "إنتاج محتوى ترفيهي أصلي (أفلام، أنيميشن، مسلسلات، وثائقيات).", "Original entertainment production (films, animation, series, documentaries).", "معتمد كتوجه", "Approved"],
+      ["CORE-11", "MF GAMES", "قسم الألعاب والمنتجات التفاعلية (مؤجل لتجهيز العتاد).", "Games & interactive products division (deferred pending hardware).", "مؤجل", "Deferred"],
+      ["CORE-12", "MF VIEW", "قسم مقترح للعرض والمشاهدة والمحتوى المرئي.", "Proposed viewing and visual content division.", "مقترح", "Proposed"],
+      ["CORE-13", "MF IP MANAGEMENT", "إدارة مركزية للملكية الفكرية والتراخيص والعقود والأصول.", "Central IP, licensing, contracts, and asset rights management.", "أساسي", "Core"],
+      ["CORE-14", "PRONEX", "تطبيق توقعات رياضية ونتائج مباشرة (Express/Socket.IO/API-Football/Supabase).", "Multi-platform football predictions and live scores app.", "متوقف مؤقتًا", "Paused"],
+      ["CORE-15", "MyTab", "موقع وإضافات Chrome/Edge ثنائي اللغة (مجاني بإعلانات + Premium).", "Bilingual browser extensions and web platform (Freemium + Premium).", "محفوظ", "Saved"]
+    ];
+
+    const TOP30_NAMES = [
+      "Template Exchange", "Digital Portfolio", "Smart Booking Engine", "API Designer", "Photo to Data",
+      "Pocket Inventory", "Website Monitor", "Universal Calc", "Code Visualizer", "Engineering Template Exchange",
+      "Database Architect", "App Blueprint", "Code Sandbox", "Engineering Calculator", "Smart Maintenance",
+      "Material Intelligence", "Service Dispatch", "Project Cost Control", "Dependency Guard", "Design to Code",
+      "Pocket Desk", "File Bridge", "Voice to Project", "Pocket Engineer", "Smart Expense",
+      "Document Intelligence", "Code Hero", "Bridge Master", "Factory Tycoon", "Logistics Tycoon"
+    ];
+
+    const DESKTOP_100 = [
+      ["MF NEXUS OS", "بيئة تشغيل موحدة تجمع التطبيقات والملفات والأجهزة والخدمات والمستخدمين.", "Unified OS environment for apps, files, devices, services, and users.", "desk-001.html"],
+      ["MF DESKTOP UNIVERSE", "سطح مكتب قابل للتخصيص ومساحات عمل وشاشات افتراضية.", "Customizable desktop with workspaces and virtual screens.", ""],
+      ["MF COMMAND CENTER", "مركز تحكم بالكمبيوتر والعمليات والأجهزة والاتصال والتخزين والطاقة.", "Control center for PC processes, devices, storage, and power.", ""],
+      ["MF MULTIWORK", "عدة بيئات عمل مستقلة على جهاز واحد.", "Multiple independent work environments on one PC.", ""],
+      ["MF APP UNIVERSE", "مكتبة موحدة لإدارة وتشغيل التطبيقات.", "Unified library for managing and launching apps.", ""],
+      ["MF WINDOW MATRIX", "إدارة النوافذ والشاشات وحفظ التخطيطات والجلسات.", "Window and screen manager with saved layouts.", ""],
+      ["MF UNIVERSAL SEARCH", "بحث شامل دلالي داخل الكمبيوتر.", "Semantic universal search across the PC.", ""],
+      ["MF QUICK ACTIONS", "إجراءات وأوامر مختصرة قابلة للبرمجة.", "Programmable quick actions and shortcuts.", ""],
+      ["MF SESSION MASTER", "حفظ واستعادة جلسات العمل وحالتها.", "Save and restore work sessions.", ""],
+      ["MF UNIVERSAL INTERFACE", "تفاعل موحد بالماوس ولوحة المفاتيح والصوت واللمس.", "Unified mouse, keyboard, voice, and touch input.", ""],
+      ["MF KNOWLEDGE UNIVERSE", "قاعدة معرفة مترابطة.", "Interconnected knowledge base.", ""],
+      ["MF MEMORY DESKTOP", "ذاكرة مستمرة اختيارية لنشاط المستخدم وسياق العمل.", "Optional persistent memory for work context.", ""],
+      ["MF CONTEXT ENGINE", "فهم سياق المستخدم والملفات والمهام.", "Context engine for users, files, and tasks.", ""],
+      ["MF IDEA FACTORY", "تحويل الأفكار إلى مشروعات وخطط.", "Transform ideas into projects and plans.", ""],
+      ["MF DECISION ENGINE", "تحليل البدائل والمخاطر والتكاليف والسيناريوهات.", "Analyze alternatives, risks, costs, and scenarios.", ""],
+      ["MF DOCUMENT INTELLIGENCE", "فهم المستندات واستخراج وتلخيص وتصنيف ومقارنة المحتوى.", "Document understanding, extraction, summary, and comparison.", ""],
+      ["MF PERSONAL KNOWLEDGE MAP", "خريطة بصرية للمعرفة والعلاقات.", "Visual knowledge and relationship map.", ""],
+      ["MF LEARNING MEMORY", "سجل تعليمي ومتابعة التقدم والمراجعة.", "Learning log with progress tracking.", ""],
+      ["MF DIGITAL HISTORY", "أرشيف زمني للأنشطة والملفات والتغييرات.", "Chronological archive of activities and changes.", ""],
+      ["MF OMNI SEARCH", "بحث موحد في مصادر محلية ومتصلة بإذن المستخدم.", "Unified local and permissioned online search.", ""],
+      ["MF FILEVERSE", "إدارة ذكية للملفات وعلاقاتها والتكرار.", "Smart file, relationship, and duplicate management.", ""],
+      ["MF STORAGE UNIVERSE", "إدارة NVMe وSSD وHDD وUSB والتخزين الشبكي والخارجي.", "Manage NVMe, SSD, HDD, USB, and network storage.", ""],
+      ["MF DATA FLOW", "تنظيم تدفق البيانات بين البرامج والأجهزة.", "Organize data flow across apps and devices.", ""],
+      ["MF FILE RECOVERY X", "استعادة الملفات والإصدارات والبيانات.", "Recover files, versions, and data.", ""],
+      ["MF SMART ARCHIVE", "أرشيف ذكي وفهرسة وقواعد احتفاظ وصلاحيات.", "Smart archive with indexing and retention rules.", ""],
+      ["MF DATA CLEANER", "اكتشاف المكرر وغير الضروري وتنظيفه بعد تأكيد.", "Duplicate cleanup with user confirmation.", ""],
+      ["MF UNIVERSAL FORMAT", "تحويل وإدارة صيغ الملفات.", "Convert and manage file formats.", ""],
+      ["MF FILE RELATIONSHIP", "اكتشاف وربط علاقات الملفات بالمشروعات والمصادر.", "Link files to related projects and sources.", ""],
+      ["MF STORAGE INTELLIGENCE", "تحليل التخزين والتنبؤ بالاحتياجات.", "Storage analytics and capacity forecasting.", ""],
+      ["MF PRIVATE CLOUD DESKTOP", "سحابة خاصة ومزامنة بين الأجهزة.", "Private cloud and cross-device sync.", ""],
+      ["MF AUTOPILOT", "أتمتة أعمال الكمبيوتر اليومية.", "Automate daily computer workflows.", ""],
+      ["MF WORKFLOW STUDIO", "تصميم مسارات عمل مرئية دون برمجة.", "Visual no-code workflow studio.", ""],
+      ["MF TASK INTELLIGENCE", "إدارة مهام حسب الأولوية والسياق.", "Priority and context-aware task management.", ""],
+      ["MF ACTION RECORDER", "تسجيل إجراءات المستخدم وإعادة تشغيلها مع شروط.", "Record and replay conditional user actions.", ""],
+      ["MF EVENT ENGINE", "تشغيل إجراءات بناءً على أحداث الكمبيوتر.", "Event-triggered PC automation engine.", ""],
+      ["MF SMART SCHEDULER", "جدولة الأعمال وفق الوقت والموارد.", "Time and resource-aware scheduler.", ""],
+      ["MF PROCESS BUILDER", "بناء عمليات تشغيل للأفراد والشركات.", "Build SOPs for individuals and teams.", ""],
+      ["MF REMOTE CONTROL HUB", "إدارة أجهزة الكمبيوتر عن بعد بأمان وصلاحيات.", "Secure permissioned remote PC control.", ""],
+      ["MF DEVICE SYNC", "مزامنة بيئات العمل والإعدادات والملفات.", "Sync workspaces, settings, and files.", ""],
+      ["MF AUTONOMOUS WORKER", "وكلاء رقميون بصلاحيات وموافقة للعمليات الحساسة.", "Digital agents with approval for sensitive tasks.", ""],
+      ["MF CREATOR HUB", "استوديو شامل للإنتاج الإبداعي.", "All-in-one creative production studio.", ""],
+      ["MF DESIGN MATRIX", "منصة تصميم متعددة الاستخدامات.", "Versatile multi-purpose design platform.", ""],
+      ["MF 3D UNIVERSE", "بيئة عمل ثلاثية الأبعاد.", "3D creation environment.", ""],
+      ["MF MOTION LAB", "الرسوم المتحركة والمؤثرات.", "Animation and visual effects lab.", ""],
+      ["MF VIDEO FACTORY", "إنتاج وتحرير الفيديو.", "Video production and editing suite.", ""],
+      ["MF AUDIO UNIVERSE", "استوديو صوت رقمي.", "Digital audio studio.", ""],
+      ["MF IMAGE INTELLIGENCE", "فهم الصور وتنظيمها وتحسينها.", "Image understanding, tagging, and enhancement.", ""],
+      ["MF STORY WORLD", "إدارة القصص والشخصيات والأحداث والسيناريوهات.", "Manage stories, characters, and scripts.", ""],
+      ["MF PRESENTATION X", "عروض تقديمية تفاعلية.", "Interactive presentation builder.", ""],
+      ["MF ASSET STUDIO", "إدارة الأصول الإبداعية والتراخيص والإصدارات.", "Manage creative assets, licenses, and versions.", ""],
+      ["MF APP FORGE", "إنشاء تطبيقات وبرامج الكمبيوتر والهواتف.", "Desktop and mobile app builder.", ""],
+      ["MF CODE UNIVERSE", "بيئة تطوير متعددة اللغات.", "Multi-language coding environment.", ""],
+      ["MF API CONNECT", "إنشاء وإدارة وربط واجهات API.", "Create, manage, and connect APIs.", ""],
+      ["MF DATABASE UNIVERSE", "إدارة قواعد البيانات.", "Database management suite.", ""],
+      ["MF SYSTEM BUILDER", "بناء أنظمة إدارية وبرامج داخلية.", "Build internal administrative systems.", ""],
+      ["MF TEST MATRIX", "اختبار البرامج والأداء والتوافق.", "Software, performance, and compatibility testing.", ""],
+      ["MF ENGINEERING LAB", "إدارة مشروعات هندسية وملفات CAD ونماذج ومستندات.", "Engineering projects and CAD file manager.", ""],
+      ["MF SIMULATION X", "إدارة وتشغيل مشروعات المحاكاة.", "Simulation project runner.", ""],
+      ["MF HARDWARE LAB", "فحص وتحليل مكونات الكمبيوتر والتوافق.", "PC hardware diagnostics and compatibility.", ""],
+      ["MF TECH INVENTOR", "تطوير واختبار وتوثيق الابتكارات التقنية.", "Develop and document tech innovations.", ""],
+      ["MF BUSINESS OS", "نظام مركزي لإدارة المؤسسة.", "Central enterprise operating system.", ""],
+      ["MF FINANCE PRO", "الإدارة المالية والمحاسبية.", "Financial and accounting suite.", ""],
+      ["MF INVENTORY X", "إدارة المخازن والمخزون.", "Warehouse and inventory management.", ""],
+      ["MF SALES UNIVERSE", "إدارة المبيعات والعملاء والطلبات.", "Sales, orders, and client pipeline.", ""],
+      ["MF HUMAN CAPITAL", "إدارة الموارد البشرية.", "Human resources management.", ""],
+      ["MF CUSTOMER UNIVERSE", "إدارة علاقات العملاء.", "Customer relationship management (CRM).", ""],
+      ["MF PROCUREMENT X", "إدارة المشتريات والموردين.", "Procurement and supplier management.", ""],
+      ["MF BUSINESS ANALYST", "تحليل أداء المؤسسات.", "Business performance analytics.", ""],
+      ["MF CONTRACT MANAGER", "إدارة العقود والاتفاقيات.", "Contracts and agreements manager.", ""],
+      ["MF BRANCH NETWORK", "إدارة الشركات متعددة الفروع.", "Multi-branch company management.", ""],
+      ["MF LEARNING OS", "بيئة تعلم متكاملة.", "Integrated learning operating system.", ""],
+      ["MF LANGUAGE STUDIO", "تعلم اللغات والترجمة والمحادثة.", "Language learning and translation studio.", ""],
+      ["MF RESEARCH LAB", "إدارة البحث العلمي والمراجع والتجارب.", "Research, citations, and experiments manager.", ""],
+      ["MF SCIENCE SIMULATOR", "محاكاة التجارب والظواهر العلمية.", "Science experiment simulator.", ""],
+      ["MF STUDY MATRIX", "تنظيم الدراسة والمذاكرة.", "Study planning and matrix.", ""],
+      ["MF DIGITAL LIBRARY", "مكتبة رقمية شاملة.", "Comprehensive digital library.", ""],
+      ["MF SKILL BUILDER", "تطوير المهارات الشخصية والمهنية.", "Personal and career skill builder.", ""],
+      ["MF EXAM FACTORY", "إنشاء وإدارة الاختبارات.", "Exam creation and management.", ""],
+      ["MF KNOWLEDGE LAB", "تجميع المعرفة وتجربة الأفكار.", "Knowledge aggregation and idea testing.", ""],
+      ["MF CAREER BUILDER", "إدارة التطور المهني والوظيفي.", "Career path and growth manager.", ""],
+      ["MF SECURITY CENTER", "مركز أمني لحماية الكمبيوتر.", "PC security command center.", ""],
+      ["MF PRIVACY GUARD", "إدارة الخصوصية وصلاحيات التطبيقات.", "Privacy and app permissions guard.", ""],
+      ["MF NETWORK UNIVERSE", "إدارة ومراقبة الشبكات.", "Network monitoring and management.", ""],
+      ["MF BACKUP UNIVERSE", "نسخ احتياطي واختبار الاستعادة.", "Backup and restore verification.", ""],
+      ["MF ENCRYPTION VAULT", "تشفير الملفات وإدارة المفاتيح والخزائن.", "File encryption and key vaults.", ""],
+      ["MF DEVICE INTELLIGENCE", "التعرف على الأجهزة المتصلة وتحليلها.", "Connected device discovery and analysis.", ""],
+      ["MF DIGITAL VAULT", "خزنة بيانات رقمية حساسة.", "Sensitive digital data vault.", ""],
+      ["MF ACCESS CONTROL", "إدارة صلاحيات الوصول.", "Access control management.", ""],
+      ["MF INCIDENT RESPONSE", "إدارة الحوادث الأمنية والتقنية.", "Security and tech incident response.", ""],
+      ["MF SYSTEM HEALTH", "متابعة صحة الكمبيوتر والبرامج والأداء.", "System health and performance monitor.", ""],
+      ["MF DIGITAL TWIN", "نسخة رقمية ومحاكاة جهاز أو مؤسسة أو مشروع.", "Digital twin simulation.", ""],
+      ["MF WORLD SIMULATOR", "محاكاة عوالم وأنظمة افتراضية.", "Virtual world and system simulator.", ""],
+      ["MF SPATIAL DESKTOP", "مساحة عمل مكانية ثلاثية الأبعاد.", "3D spatial desktop workspace.", ""],
+      ["MF VIRTUAL WORKSPACE", "مكاتب افتراضية للأفراد والفرق.", "Virtual offices for individuals and teams.", ""],
+      ["MF DIGITAL ECOSYSTEM", "إدارة المنظومة الرقمية للمستخدم.", "Personal digital ecosystem manager.", ""],
+      ["MF HUMAN COMPUTER INTERACTION", "تطوير طرق التفاعل بين الإنسان والكمبيوتر.", "Next-gen HCI research and tools.", ""],
+      ["MF RESOURCE ORCHESTRATOR", "توزيع موارد الكمبيوتر على البرامج والمهام.", "System resource orchestrator.", ""],
+      ["MF COMPUTE NETWORK", "ربط أجهزة متعددة لتوزيع المهام الحسابية.", "Distributed multi-device compute network.", ""],
+      ["MF UNIVERSAL COMPATIBILITY", "تحسين توافق التطبيقات والملفات وبيئات العمل.", "Cross-app and file compatibility layer.", ""],
+      ["MF OMNIVERSE DESKTOP", "البيئة الرقمية المتكاملة التي تجمع الوحدات السابقة.", "Unified environment bringing all 100 modules together.", ""]
+    ];
+
+    const IP_SAMPLES = {
+      "IP-0551": ["MF AI AGENT FACTORY", "نموذج مستعاد من دفعة 0551–0600.", "Recovered sample from batch 0551–0600."],
+      "IP-0552": ["MF AI TEAM COORDINATOR", "نموذج مستعاد من دفعة 0551–0600.", "Recovered sample from batch 0551–0600."],
+      "IP-0553": ["MF CONSTRUCTION PROGRESS AI", "نموذج مستعاد من دفعة 0551–0600.", "Recovered sample from batch 0551–0600."],
+      "IP-0554": ["MF PRODUCT AUTHENTICITY PASSPORT", "نموذج مستعاد من دفعة 0551–0600.", "Recovered sample from batch 0551–0600."],
+      "IP-0555": ["MF INVENTION COLLABORATION NETWORK", "نموذج مستعاد من دفعة 0551–0600.", "Recovered sample from batch 0551–0600."]
+    };
+
+    const ALL_ITEMS = [];
+    CORE_DATA.forEach(([code, name, descAr, descEn, stAr, stEn]) => {
+      ALL_ITEMS.push({ code, group: "core", titleAr: name, titleEn: name, descAr, descEn, statusAr: stAr, statusEn: stEn, ready: true, url: "" });
+    });
+    TOP30_NAMES.forEach((name, i) => {
+      const code = "TOP-" + String(i + 1).padStart(2, "0");
+      ALL_ITEMS.push({ code, group: "top30", titleAr: name, titleEn: name, descAr: "ضمن قائمة أفضل 30 منتجًا (دراسة MVP: 2.53–4.675 مليون جنيه للإجمالي).", descEn: "Part of Top 30 portfolio (combined est. MVP: 2.53–4.675M EGP).", statusAr: "أفضل 30", statusEn: "Top 30", ready: true, url: "" });
+    });
+    DESKTOP_100.forEach(([name, descAr, descEn, url], i) => {
+      const code = "DESK-" + String(i + 1).padStart(3, "0");
+      ALL_ITEMS.push({ code, group: "desk", titleAr: name, titleEn: name, descAr, descEn, statusAr: "موثق", statusEn: "Documented", ready: true, url });
+    });
+    for (let i = 1; i <= 1000; i++) {
+      const code = "IP-" + String(i).padStart(4, "0");
+      const sample = IP_SAMPLES[code];
+      ALL_ITEMS.push({
+        code, group: "ip",
+        titleAr: sample ? sample[0] : "خانة محجوزة — " + code,
+        titleEn: sample ? sample[0] : "Reserved Slot — " + code,
+        descAr: sample ? sample[1] : "ضمن سجل MFVECTOR IP-1000 (20 دفعة × 50 فكرة) — بانتظار النص الحرفي الكامل.",
+        descEn: sample ? sample[2] : "Part of MFVECTOR IP-1000 (20 batches × 50 ideas) — awaiting full source text.",
+        statusAr: sample ? "مستعاد (جزئي)" : "محجوزة",
+        statusEn: sample ? "Partial Sample" : "Reserved",
+        ready: Boolean(sample), url: ""
+      });
+    }
+    for (let i = 1; i <= 200; i++) {
+      const code = "PREV-" + String(i).padStart(3, "0");
+      ALL_ITEMS.push({ code, group: "prev", titleAr: "خانة محجوزة — " + code, titleEn: "Reserved Slot — " + code, descAr: "بنك الابتكارات السابق (200 فكرة / 10 مجالات) — بانتظار النص المصدر.", descEn: "Previous 200-idea innovation bank — awaiting source text.", statusAr: "محجوزة", statusEn: "Reserved", ready: false, url: "" });
+    }
+    for (let i = 1; i <= 80; i++) {
+      const code = "SEC8-" + String(i).padStart(2, "0");
+      ALL_ITEMS.push({ code, group: "sec8", titleAr: "خانة محجوزة — " + code, titleEn: "Reserved Slot — " + code, descAr: "أفكار الأقسام الثمانية (80 فكرة) — بانتظار التفاصيل الكاملة.", descEn: "Eight-divisions ideas (80) — awaiting full details.", statusAr: "محجوزة", statusEn: "Reserved", ready: false, url: "" });
+    }
+    for (let i = 1; i <= 100; i++) {
+      const code = "HLTH-" + String(i).padStart(3, "0");
+      ALL_ITEMS.push({ code, group: "hlth", titleAr: "خانة محجوزة — " + code, titleEn: "Reserved Slot — " + code, descAr: "كتالوج MF HEALTH الطبي (100 وظيفة) — بانتظار النصوص الكاملة.", descEn: "MF HEALTH medical catalog (100 functions) — awaiting full text.", statusAr: "محجوزة", statusEn: "Reserved", ready: false, url: "" });
+    }
+
+    const GROUPS = [
+      { id: "all", ar: "الكل", en: "All" },
+      { id: "core", ar: "المحركات الأساسية (15)", en: "Core Engines (15)" },
+      { id: "top30", ar: "أفضل 30", en: "Top 30" },
+      { id: "desk", ar: "Desktop (100)", en: "Desktop (100)" },
+      { id: "ip", ar: "IP-1000 (1,000)", en: "IP-1000 (1,000)" },
+      { id: "prev", ar: "الابتكارات (200)", en: "Prev Bank (200)" },
+      { id: "sec8", ar: "الأقسام الـ8 (80)", en: "8 Divisions (80)" },
+      { id: "hlth", ar: "MF HEALTH (100)", en: "MF HEALTH (100)" }
+    ];
+
+    let lang = "ar", activeGroup = "all", page = 1;
+    const perPage = 24;
+
+    const statsEl = document.getElementById("stats");
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const pagerEl = document.getElementById("pager");
+    const searchEl = document.getElementById("searchInput");
+
+    function renderStats() {
+      const cards = [
+        ["1,480", lang === "ar" ? "إجمالي خانات الأرشيف" : "Total Archive Slots"],
+        ["100", lang === "ar" ? "Desktop مكتمل" : "Desktop Documented"],
+        ["30", lang === "ar" ? "قائمة أفضل 30" : "Top 30 Recovered"],
+        ["15", lang === "ar" ? "محركات ومشاريع رئيسية" : "Core Projects"]
+      ];
+      statsEl.innerHTML = cards.map(([v, l]) => `<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = GROUPS.map(g =>
+        `<button class="btn ${activeGroup === g.id ? "active" : ""}" data-group="${g.id}" type="button">${g[lang]}</button>`
+      ).join("");
+      filtersEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeGroup = btn.dataset.group;
+          page = 1;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = ALL_ITEMS.filter(item => {
+        if (activeGroup !== "all" && item.group !== activeGroup) return false;
+        if (!q) return true;
+        return (
+          item.code.toLowerCase().includes(q) ||
+          item.titleAr.toLowerCase().includes(q) ||
+          item.titleEn.toLowerCase().includes(q) ||
+          item.descAr.toLowerCase().includes(q) ||
+          item.descEn.toLowerCase().includes(q)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (page > totalPages) page = totalPages;
+      const slice = filtered.slice((page - 1) * perPage, page * perPage);
+
+      gridEl.innerHTML = slice.map(item => `
+        <article class="card ${item.ready ? "ready" : ""}">
+          <span class="code">${item.code}</span>
+          <div class="title">${lang === "ar" ? item.titleAr : item.titleEn}</div>
+          <div class="desc">${lang === "ar" ? item.descAr : item.descEn}</div>
+          <div class="meta">
+            <span class="badge ${item.ready ? "done" : ""}">${lang === "ar" ? item.statusAr : item.statusEn}</span>
+            ${item.url ? `<a class="open-btn" href="${item.url}">${lang === "ar" ? "فتح" : "Open"}</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      pagerEl.innerHTML = `
+        <button class="btn" id="prevBtn" ${page <= 1 ? "disabled" : ""}>${lang === "ar" ? "السابق" : "Prev"}</button>
+        <span class="page-info">${lang === "ar" ? `صفحة ${page} من ${totalPages} (${filtered.length} عنصر)` : `Page ${page} of ${totalPages} (${filtered.length} items)`}</span>
+        <button class="btn" id="nextBtn" ${page >= totalPages ? "disabled" : ""}>${lang === "ar" ? "التالي" : "Next"}</button>
+      `;
+      document.getElementById("prevBtn").onclick = () => { if (page > 1) { page--; renderGrid(); window.scrollTo(0, 0); } };
+      document.getElementById("nextBtn").onclick = () => { if (page < totalPages) { page++; renderGrid(); window.scrollTo(0, 0); } };
+    }
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      this.textContent = lang === "ar" ? "EN" : "AR";
+      document.getElementById("homeBtn").textContent = lang === "ar" ? "الرئيسية" : "Home";
+      document.getElementById("storeBtn").textContent = lang === "ar" ? "المتجر" : "Store";
+      document.getElementById("projBtn").textContent = lang === "ar" ? "المشاريع" : "Projects";
+      document.getElementById("pageTitle").textContent = lang === "ar" ? "مكتبة المشاريع والابتكارات (1,480 خانة)" : "Projects & Innovations Library (1,480 Slots)";
+      document.getElementById("pageSub").textContent = lang === "ar"
+        ? "المرجع المؤسسي المحدّث (22 ديسمبر 2026) — يضم بنك Desktop 100 كاملًا، أفضل 30 فكرة، المحركات الاستراتيجية، وخانات الـ 1,480"
+        : "Updated Institutional Reference (Dec 22, 2026) — Includes Desktop 100, Top 30, Core Engines, and all 1,480 archive slots";
+      document.getElementById("noteBox").innerHTML = lang === "ar"
+        ? "📌 إجمالي تكلفة MVP لقائمة أفضل 30 منتجًا (تقدير دراسة سابق غير مدقق): <strong>2.53 – 4.675 مليون جنيه مصري</strong> • محاكاة الإيرادات الشهرية للمحفظة: <strong>15 ألف – 750 ألف جنيه</strong>."
+        : "📌 Combined est. MVP cost for Top 30 (unverified prior study): <strong>2.53–4.675M EGP</strong> • Simulated monthly portfolio revenue: <strong>15K–750K EGP</strong>.";
+      searchEl.placeholder = lang === "ar" ? "ابحث بالكود (مثال: DESK-001 أو TOP-01 أو IP-0551) أو اسم المشروع..." : "Search by code (e.g. DESK-001, TOP-01, IP-0551) or project name...";
+      renderStats();
+      renderFilters();
+      renderGrid();
+    });
+
+    searchEl.addEventListener("input", () => { page = 1; renderGrid(); });
+
+    renderStats();
+    renderFilters();
+    renderGrid();
+  </script>
+  <script src="mobile-nav.js" defer></script>
+</body>
+</html>
